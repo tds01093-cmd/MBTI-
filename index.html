@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MBTI人格分析戰情室</title>
+<style>
+:root{
+  --bg:#070B1A; --bg2:#0B1020;
+  --card:#11182C; --card2:#151E35;
+  --brand:#FF6700; --accent:#5865F2; --gold:#F6C45B;
+  --text:#F5F7FA; --muted:#AAB3CC;
+  --line:rgba(255,255,255,.08);
+  --glow:0 0 24px rgba(255,103,0,.18);
+  --r:16px;
+}
+body.light{
+  --bg:#EEF1F8; --bg2:#F7F9FE;
+  --card:#FFFFFF; --card2:#F2F5FC;
+  --text:#131B30; --muted:#5C677F;
+  --line:rgba(19,27,48,.12);
+  --glow:0 6px 20px rgba(88,101,242,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(88,101,242,.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(255,103,0,.10), transparent 55%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  font-size:16px;
+  line-height:1.75;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+/* ===== 頂欄 ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(7,11,26,.72);border-bottom:1px solid var(--line);
+}
+body.light .topbar{background:rgba(247,249,254,.82)}
+.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 12px var(--brand);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:2px}
+.icon-btn{
+  min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);color:var(--text);font-size:18px;cursor:pointer;
+}
+/* ===== 卡片與按鈕 ===== */
+.card{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;margin-top:16px;box-shadow:var(--glow);
+}
+.card h3{font-size:15px;color:var(--gold);letter-spacing:2px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:6px;height:16px;border-radius:3px;background:var(--brand)}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:54px;margin-top:12px;padding:12px 18px;
+  border-radius:14px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);
+  font-size:17px;font-weight:700;cursor:pointer;letter-spacing:1px;
+  transition:transform .12s,box-shadow .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#FF6700,#FF8A3D);border:none;color:#fff;box-shadow:0 6px 22px rgba(255,103,0,.35)}
+.btn.accent{background:linear-gradient(135deg,#5865F2,#7B86FF);border:none;color:#fff;box-shadow:0 6px 22px rgba(88,101,242,.35)}
+.btn.ghost{background:transparent}
+.btn.danger{color:#FF8585;border-color:rgba(255,99,99,.35)}
+.btn small{font-size:12px;font-weight:500;opacity:.85}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 .btn{margin-top:0}
+/* ===== 首頁 ===== */
+.hero{padding:44px 0 8px;text-align:center}
+.hero .eyebrow{font-size:12px;letter-spacing:6px;color:var(--accent);font-weight:700}
+.hero h1{
+  font-size:32px;line-height:1.3;margin:10px 0 4px;font-weight:900;
+  background:linear-gradient(92deg,#F5F7FA 20%,var(--gold) 60%,var(--brand));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+body.light .hero h1{background:linear-gradient(92deg,#131B30 20%,#B07700 60%,var(--brand));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.sub{color:var(--muted);font-size:15px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.hero-tags span{font-size:13px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.hero-meta{display:flex;justify-content:center;gap:24px;margin-top:14px;color:var(--muted);font-size:13px}
+.hero-meta b{display:block;font-size:22px;color:var(--text);font-family:"SF Mono",ui-monospace,Menlo,monospace}
+/* ===== 測驗頁 ===== */
+.progress-wrap{margin-top:18px}
+.progress-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px;font-family:ui-monospace,Menlo,monospace}
+.progress{height:8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--brand));transition:width .35s ease}
+.q-card{margin-top:18px}
+.q-tag{font-size:12px;color:var(--accent);letter-spacing:3px;font-weight:700}
+.q-text{font-size:21px;font-weight:800;line-height:1.5;margin:10px 0 18px}
+.opt{
+  width:100%;min-height:64px;margin-top:12px;padding:14px 18px;text-align:left;
+  border-radius:14px;border:1px solid var(--line);background:var(--card2);
+  color:var(--text);font-size:16.5px;font-weight:600;cursor:pointer;line-height:1.5;
+  display:flex;align-items:center;gap:12px;transition:border-color .15s, background .15s, transform .1s;
+}
+.opt:active{transform:scale(.985)}
+.opt .key{flex:0 0 30px;height:30px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);font-family:ui-monospace,monospace}
+.opt.sel{border-color:var(--brand);background:rgba(255,103,0,.12);box-shadow:0 0 0 1px var(--brand) inset}
+.opt.sel .key{background:var(--brand);color:#fff;border-color:var(--brand)}
+.quiz-nav{display:flex;gap:10px;margin-top:18px}
+.quiz-nav .btn{margin-top:0;min-height:50px;font-size:15px}
+/* ===== 分析中動畫 ===== */
+.analyzing{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(7,11,26,.92);backdrop-filter:blur(8px)}
+.analyzing.on{display:flex}
+.an-box{width:min(420px,88vw);text-align:center}
+.scanner{width:120px;height:120px;margin:0 auto 22px;border-radius:50%;border:2px solid rgba(88,101,242,.35);position:relative;overflow:hidden}
+.scanner::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg, rgba(255,103,0,.55), transparent 60deg);animation:spin 1.4s linear infinite}
+.scanner::after{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed rgba(246,196,91,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.an-steps{text-align:left;margin-top:6px}
+.an-steps div{padding:7px 0;color:var(--muted);font-size:15px;opacity:.25;transition:opacity .3s}
+.an-steps div.on{opacity:1;color:var(--text)}
+.an-steps div.done{opacity:.8;color:var(--gold)}
+.an-steps div.done::after{content:" ✓";color:var(--gold)}
+/* ===== 結果頁 ===== */
+.report-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;letter-spacing:1px;margin-top:18px}
+.badge{padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:1px}
+.badge.work{background:rgba(255,103,0,.16);color:var(--brand);border:1px solid rgba(255,103,0,.4)}
+.badge.priv{background:rgba(88,101,242,.16);color:#9AA3FF;border:1px solid rgba(88,101,242,.4)}
+.hero-result{text-align:center;padding:26px 18px}
+.hero-result .code{
+  font-size:44px;font-weight:900;letter-spacing:3px;font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  background:linear-gradient(92deg,var(--gold),var(--brand));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-result .name{font-size:18px;font-weight:700;margin-top:4px}
+.title-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.title-chips span{font-size:13.5px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card2)}
+.title-chips span b{color:var(--gold)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kv div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.kv div b{display:block;color:var(--text);font-size:15px;margin-top:2px}
+/* 能量條 */
+.axis{margin-top:16px}
+.axis .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.axis .lab .mid{color:var(--muted);font-weight:500;font-size:12px}
+.bar{height:12px;border-radius:99px;background:var(--card2);border:1px solid var(--line);margin-top:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--brand))}
+.bar i.right{background:linear-gradient(90deg,var(--brand),var(--gold))}
+.axis .verdict{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:4px;font-family:ui-monospace,monospace}
+.axis .verdict b{color:var(--gold)}
+/* 星等 / chips */
+.stars{color:var(--gold);letter-spacing:3px;font-size:18px}
+.stars .off{opacity:.22}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:14px;padding:7px 14px;border-radius:99px;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);color:#B9C0FF}
+body.light .chips span{color:#3C49D6}
+.sec-title{margin:26px 4px 0;font-size:13px;letter-spacing:4px;color:var(--accent);font-weight:800}
+.item{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.item:first-of-type{margin-top:4px;padding-top:0;border-top:none}
+.item .it-h{font-size:14px;color:var(--gold);font-weight:800;letter-spacing:1px;margin-bottom:4px}
+.item p{font-size:15.5px}
+.item .big{font-size:17px;font-weight:800;color:var(--text)}
+/* 章節 */
+.chap{counter-increment:chap}
+.chap .ch-eyebrow{font-size:12px;color:var(--accent);letter-spacing:3px;font-family:ui-monospace,monospace}
+.chap h4{font-size:19px;font-weight:900;margin:2px 0 10px}
+.chap p{margin-top:10px;font-size:15.5px;color:var(--text)}
+.chap p.note{color:var(--muted);font-size:14.5px}
+.quote{
+  margin-top:14px;padding:16px 18px;border-radius:14px;text-align:center;
+  background:rgba(246,196,91,.08);border:1px solid rgba(246,196,91,.35);
+  color:var(--gold);font-size:17px;font-weight:800;letter-spacing:1px;
+}
+/* 雷達圖 */
+.radar-wrap{display:flex;justify-content:center;padding:6px 0}
+.radar-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.radar-legend div{font-size:13px;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.radar-legend b{display:block;color:var(--text);font-size:16px;font-family:ui-monospace,monospace}
+/* 歷史 */
+.h-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 4px;border-bottom:1px dashed var(--line)}
+.h-item:last-child{border-bottom:none}
+.h-item .h-l b{font-size:16px;font-family:ui-monospace,monospace;letter-spacing:1px}
+.h-item .h-l small{display:block;color:var(--muted);font-size:12.5px}
+.h-item button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-size:14px;font-weight:700;cursor:pointer}
+.empty{color:var(--muted);text-align:center;padding:26px 0;font-size:14.5px}
+/* 彈窗 */
+.modal{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:rgba(4,7,18,.7);backdrop-filter:blur(6px);padding:20px}
+.modal.on{display:flex}
+.modal .m-box{width:min(380px,92vw);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.modal h4{font-size:18px;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:14.5px}
+.modal .row2{margin-top:18px}
+.toast{
+  position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+  background:var(--card);border:1px solid var(--gold);color:var(--text);
+  padding:12px 22px;border-radius:99px;font-size:14.5px;font-weight:700;
+  opacity:0;transition:.3s;z-index:120;pointer-events:none;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.page{display:none;animation:fadein .35s ease}
+.page.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;letter-spacing:1px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:600px){.hero h1{font-size:40px}}
+
+body.pdf-export{background:#fff!important;color:#111!important}
+body.pdf-export #resultRoot{background:#fff;color:#111;padding:8px;width:760px;max-width:100%}
+body.pdf-export #resultRoot .card{background:#fff!important;border:1px solid #d7dbe5!important;box-shadow:none!important;color:#111!important}
+body.pdf-export #resultRoot .chap p,body.pdf-export #resultRoot .item p,body.pdf-export #resultRoot .kv div b{color:#222!important}
+body.pdf-export #resultRoot .report-head,body.pdf-export #resultRoot .axis .verdict,body.pdf-export #resultRoot .kv div{color:#555!important}
+body.pdf-export #resultRoot .kv div,body.pdf-export #resultRoot .radar-legend div{background:#fafafa!important;border-color:#ddd!important}
+body.pdf-export #resultRoot svg{color:#111!important}
+/* ===== 列印 ===== */
+@page{size:A4;margin:10mm}
+@media print{
+  body{background:#fff!important;color:#111!important;font-size:12.5px}
+  .topbar,.no-print,.toast,.modal,.analyzing{display:none!important}
+  #page-home,#page-quiz,#page-history{display:none!important}
+  #page-result{display:block!important}
+  .wrap{max-width:100%;padding:0}
+  .card{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid;margin-top:10px;padding:14px}
+  .card h3{color:#8a6400!important}
+  .hero-result .code{-webkit-text-fill-color:#C2410C;color:#C2410C}
+  .chap h4,.q-text,.item .big,.h-item .h-l b{color:#111!important}
+  .chap p,.item p{color:#222!important}
+  .chap p.note,.kv div,.axis .verdict,.report-head{color:#555!important}
+  .badge.work{color:#C2410C;border-color:#C2410C;background:none}
+  .badge.priv{color:#3C49D6;border-color:#3C49D6;background:none}
+  .quote{color:#8a6400;border-color:#caa64a;background:#fdf8ec}
+  .bar{border-color:#bbb;background:#f0f0f0}
+  .chips span{color:#3C49D6;background:#eef0ff;border-color:#aab2ff}
+  .title-chips span{border-color:#bbb;background:#fafafa;color:#222}
+  .title-chips span b{color:#8a6400}
+  .kv div{background:#fafafa;border-color:#ddd}
+  .kv div b{color:#111}
+  .radar-legend div{background:#fafafa;border-color:#ddd;color:#555}
+  .radar-legend b{color:#111}
+  .stars{color:#b8860b}
+  svg{max-width:290px!important}
+  .sec-title{break-after:avoid;page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <div class="topbar-in">
+    <div class="logo" id="logoHome" role="button">
+      <span class="dot"></span>
+      <div>門市人格戰情室 <span style="color:var(--brand)">Pro</span><small>PERSONALITY WAR ROOM</small></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="切換深淺色模式">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ========== 首頁 ========== -->
+  <section class="page on" id="page-home">
+    <div class="hero">
+      <div class="eyebrow">PERSONALITY ANALYTICS PLATFORM</div>
+      <h1>MBTI人格分析戰情室</h1>
+      <p class="sub">找出你的思考模式、工作風格、領導潛力與生活人格</p>
+      <div class="hero-tags">
+        <span>思考模式</span><span>工作風格</span><span>領導潛力</span><span>人際互動</span><span>生活人格</span>
+      </div>
+      <div class="hero-meta">
+        <div><b>36</b>精選題目</div>
+        <div><b>5<span style="font-size:13px">分</span></b>完成時間</div>
+        <div><b>64</b>人格組合</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>開始分析</h3>
+      <button class="btn primary" id="btnWork">🏪 工作版人格測驗<small>銷售・領導・店長適性</small></button>
+      <button class="btn accent" id="btnPriv">🌙 私下版人格測驗<small>感情・友情・生活人格</small></button>
+    </div>
+    <div class="card">
+      <h3>我的紀錄</h3>
+      <button class="btn" id="btnLast">📊 查看上次報告</button>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn ghost" id="btnHistory">🗂 歷史紀錄</button>
+        <button class="btn ghost danger" id="btnClear">🗑 清除紀錄</button>
+      </div>
+    </div>
+    <p class="footer-note">製作人：莊翔名 MingChuang | 單位：直營南區業務處_南二C</p>
+  </section>
+
+  <!-- ========== 測驗頁 ========== -->
+  <section class="page" id="page-quiz">
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="qCount">第1題 / 共36題</span><span id="qPct">0%</span></div>
+      <div class="progress"><i id="qBar"></i></div>
+    </div>
+    <div class="card q-card">
+      <div class="q-tag" id="qMode">WORK MODE</div>
+      <div class="q-text" id="qText"></div>
+      <button class="opt" id="optA"><span class="key">A</span><span id="optAText"></span></button>
+      <button class="opt" id="optB"><span class="key">B</span><span id="optBText"></span></button>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn ghost" id="btnPrev">← 上一題</button>
+      <button class="btn" id="btnNext">下一題 →</button>
+    </div>
+    <button class="btn ghost no-print" id="btnQuizHome" style="margin-top:14px">返回首頁</button>
+  </section>
+
+  <!-- ========== 結果頁 ========== -->
+  <section class="page" id="page-result">
+    <div id="resultRoot"></div>
+    <div class="no-print">
+      <button class="btn primary" id="btnShare">📋 複製分享文案</button>
+      <button class="btn accent" id="btnPdf">📥 下載完整 PDF 報告</button>
+      <button class="btn ghost" id="btnResultHome">返回首頁</button>
+    </div>
+  </section>
+
+  <!-- ========== 歷史紀錄 ========== -->
+  <section class="page" id="page-history">
+    <div class="card">
+      <h3>歷史紀錄（最近 5 次）</h3>
+      <div id="historyList"></div>
+    </div>
+    <button class="btn ghost no-print" id="btnHistHome" style="margin-top:14px">返回首頁</button>
+  </section>
+</div>
+
+<!-- 分析動畫 -->
+<div class="analyzing" id="analyzing">
+  <div class="an-box">
+    <div class="scanner"></div>
+    <div style="font-weight:800;font-size:18px;letter-spacing:2px">AI 戰情分析中</div>
+    <div class="an-steps" id="anSteps">
+      <div>正在計算六軸能量分布…</div>
+      <div>正在比對 16 型人格資料庫…</div>
+      <div>正在解析副人格組合…</div>
+      <div>正在生成專屬顧問報告…</div>
+    </div>
+  </div>
+</div>
+
+<!-- 確認彈窗 -->
+<div class="modal" id="modal">
+  <div class="m-box">
+    <h4 id="mTitle"></h4>
+    <p id="mText"></p>
+    <div class="row2">
+      <button class="btn ghost" id="mCancel">取消</button>
+      <button class="btn primary" id="mOk">確定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+"use strict";
+/* ================= 題庫（36題） ================= */
+/* x: 軸別；選 A 計入軸別第1個字母，選 B 計入第2個字母 */
+var PRIVATE_QUESTIONS=[
+ {x:"EI",q:"放假的週末，你比較想？",a:["揪朋友出門走走","在家耍廢好好充電"]},
+ {x:"EI",q:"在聚會場合，你通常？",a:["主動找人聊天認識","在旁邊等別人來搭話"]},
+ {x:"EI",q:"忙了一整天之後…",a:["找人聊聊天反而更有精神","只想自己靜一靜回血"]},
+ {x:"EI",q:"到一個新環境，你會？",a:["很快跟大家打成一片","先觀察一陣子再慢慢熟"]},
+ {x:"EI",q:"想事情的時候，你習慣？",a:["邊講邊想，講出來才清楚","在腦中想清楚才開口"]},
+ {x:"EI",q:"面對群組訊息，你是？",a:["常常秒回，聊起來沒完","看到了，但想晚點再回"]},
+ {x:"EI",q:"要認識一群新朋友，你的感覺是？",a:["有趣又興奮，來吧！","有點耗電，但可以應付"]},
+ {x:"EI",q:"你的能量主要來自？",a:["跟人相處、熱鬧互動","獨處做自己喜歡的事"]},
+ {x:"SN",q:"看一件事情，你會先注意？",a:["實際的細節跟現況","背後的意義和可能性"]},
+ {x:"SN",q:"學新東西時，你喜歡？",a:["照步驟一步一步來","先抓大方向，細節再說"]},
+ {x:"SN",q:"跟朋友聊天，你更常聊？",a:["生活中實際發生的事","想法、夢想和未來"]},
+ {x:"SN",q:"你比較相信？",a:["自己的親身經驗","靈光一閃的直覺"]},
+ {x:"SN",q:"做菜或組裝東西時，你會？",a:["乖乖照食譜或說明書","憑感覺自由發揮"]},
+ {x:"SN",q:"規劃旅行時，你先做的是？",a:["查交通、住宿等實際資訊","想像在那裡會發生的有趣事"]},
+ {x:"SN",q:"別人比較常說你？",a:["務實、可靠、接地氣","點子多、想法很跳"]},
+ {x:"SN",q:"聽別人報告時，你在意？",a:["數字和事實正不正確","整體方向和意義對不對"]},
+ {x:"TF",q:"朋友找你訴苦時，你會先？",a:["幫他分析問題、想解法","先安慰他、接住他的心情"]},
+ {x:"TF",q:"做重要決定時，你主要看？",a:["道理、效益、利弊","感受、關係、會不會傷到人"]},
+ {x:"TF",q:"被批評的當下，你先想的是？",a:["他說的到底有沒有道理","他為什麼要這樣對我"]},
+ {x:"TF",q:"團隊起爭執時，你傾向？",a:["就事論事，把話講清楚","先顧好大家的感受和氣氛"]},
+ {x:"TF",q:"如果只能選一個，你覺得更重要的是？",a:["公平","和諧"]},
+ {x:"TF",q:"要拒絕別人的時候，你會？",a:["直接說明原因，不拖泥帶水","想很久，怕傷到對方"]},
+ {x:"TF",q:"看電影的時候，你比較…",a:["在意劇情合不合邏輯","容易被角色感動到"]},
+ {x:"TF",q:"身邊的人多半形容你？",a:["理性、冷靜、有條理","貼心、溫暖、好聊"]},
+ {x:"JP",q:"出門旅行前，你的狀態是？",a:["行程早就排好了","走到哪玩到哪比較好玩"]},
+ {x:"JP",q:"你的做事習慣是？",a:["先把事做完才能放鬆","死線快到才火力全開"]},
+ {x:"JP",q:"你的桌面或房間通常是？",a:["整齊、有自己的秩序","有點亂，但我找得到東西"]},
+ {x:"JP",q:"計畫臨時被打亂時，你會？",a:["覺得煩躁，想拉回原計畫","沒差啊，隨機應變就好"]},
+ {x:"JP",q:"對於待辦清單，你是？",a:["一定要列，劃掉超有成就感","大概記在腦袋裡就好"]},
+ {x:"JP",q:"逛街買東西時，你通常？",a:["想好要買什麼，直接去買","邊逛邊看，遇到喜歡的再說"]},
+ {x:"JP",q:"你比較喜歡哪種生活？",a:["確定的安排，照表操課","保留彈性，看心情調整"]},
+ {x:"JP",q:"事情做到一半時，你會？",a:["想先收尾完成才安心","可以同時開好幾件事"]},
+ {x:"AO",q:"看到很想做的事情，你會？",a:["先做了再說，邊做邊修","先觀察評估，看準再出手"]},
+ {x:"AO",q:"新機會突然出現時，你會？",a:["馬上行動，先卡位再說","先蒐集資訊，想清楚再決定"]},
+ {x:"CH",q:"大家都在慌的時候，你通常？",a:["越亂越冷靜，先想怎麼解","先安撫大家的情緒"]},
+ {x:"CH",q:"你給人的第一印象偏向？",a:["沉穩、可靠、有距離感","親切、溫暖、好親近"]}
+];
+
+/* 工作版題庫：門市銷售、服務、KPI、團隊與領導情境 */
+var WORK_QUESTIONS=[
+ {x:"EI",q:"門市尖峰時段，你通常會？",a:["主動招呼、快速帶起現場節奏","先觀察客流與同仁狀況再投入"]},
+ {x:"EI",q:"遇到陌生客戶進店時，你比較會？",a:["自然開場，邊聊邊找需求","先給空間，等客戶釋出訊號"]},
+ {x:"EI",q:"晨會需要分享成功案例時，你會？",a:["願意主動上台分享做法","整理好重點後才願意發言"]},
+ {x:"EI",q:"跨店支援遇到不熟的同仁，你通常？",a:["很快建立互動並主動協作","先熟悉環境與分工再配合"]},
+ {x:"EI",q:"業績低迷需要鼓舞士氣時，你傾向？",a:["直接喊話、帶動大家行動","一對一溝通，逐步拉回狀態"]},
+ {x:"EI",q:"需要開發舊客或電話邀約時，你？",a:["能快速進入狀態，越打越順","需要先準備名單與話術才安心"]},
+ {x:"EI",q:"主管臨時請你主持會議，你會？",a:["先接下來，現場邊講邊整理","先確認議程與資料再開始"]},
+ {x:"EI",q:"工作中的能量主要來自？",a:["與客戶、同仁高頻互動","專注完成任務與獨立思考"]},
+ {x:"SN",q:"分析門市業績時，你會先看？",a:["件數、達成率與明確缺口","趨勢、結構與可能的突破口"]},
+ {x:"SN",q:"學習新促案時，你偏好？",a:["依話術、規則與案例逐項理解","先掌握核心賣點再延伸應用"]},
+ {x:"SN",q:"面對複雜客戶需求，你會？",a:["逐項確認條件，避免遺漏細節","先抓真正需求，再組合解決方案"]},
+ {x:"SN",q:"主管交辦新任務但資訊不完整時，你？",a:["先補齊規則與資料再執行","先推估方向並做出初版"]},
+ {x:"SN",q:"檢討未成交案件時，你更重視？",a:["當下哪個流程或話術沒做到","客戶決策背後的真正原因"]},
+ {x:"SN",q:"設計門市作戰方式時，你擅長？",a:["把有效做法整理成可複製流程","想出不同於以往的新打法"]},
+ {x:"SN",q:"看促案簡報時，你最先抓？",a:["價格、資格、期限與限制","市場機會、客群與主打情境"]},
+ {x:"SN",q:"帶新人時，你通常？",a:["一步一步示範標準流程","先講原理，讓他理解後變通"]},
+ {x:"TF",q:"同仁業績落後時，你會先？",a:["找出數字缺口並訂改善動作","先了解卡關與壓力來源"]},
+ {x:"TF",q:"客戶抱怨方案內容時，你優先？",a:["釐清事實、規則與可行解法","先同理感受、降低對立情緒"]},
+ {x:"TF",q:"團隊分配熱門客源時，你重視？",a:["規則一致與分配公平","現場狀況與個別需求"]},
+ {x:"TF",q:"需要糾正同仁錯誤時，你傾向？",a:["直接指出問題與正確標準","先肯定努力，再溝通調整"]},
+ {x:"TF",q:"面對不合理的要求，你通常？",a:["清楚說明原則與界線","盡量協調，避免關係僵化"]},
+ {x:"TF",q:"決定主推商品時，你主要依據？",a:["效益、轉換率與目標貢獻","客戶接受度與服務體驗"]},
+ {x:"TF",q:"會議中出現不同意見時，你？",a:["聚焦論點，找出最合理方案","照顧氣氛，先建立共識"]},
+ {x:"TF",q:"你希望主管給你的回饋是？",a:["明確具體，直接告訴我怎麼改善","兼顧感受，讓我知道努力被看見"]},
+ {x:"JP",q:"月初接到 KPI 後，你會？",a:["立即拆到週、日與個人目標","保留彈性，依現場狀況調整"]},
+ {x:"JP",q:"每日工作進度，你偏好？",a:["用清單與節點逐項追蹤","掌握大方向，隨時調整優先順序"]},
+ {x:"JP",q:"促案臨時變動時，你的反應是？",a:["先更新規則與流程，避免混亂","快速切換做法，現場邊做邊修"]},
+ {x:"JP",q:"月底衝刺時，你通常靠？",a:["前期累積與固定追蹤節奏","最後階段集中火力爆發"]},
+ {x:"JP",q:"交接班時，你比較習慣？",a:["把待辦與狀況完整記錄清楚","重要事項口頭說明即可"]},
+ {x:"JP",q:"同時有多項任務時，你會？",a:["排定順序，一件一件完成","多線並行，依急迫度切換"]},
+ {x:"JP",q:"開會前，你通常會？",a:["先整理數據、議題與預期結論","到現場依討論內容靈活發揮"]},
+ {x:"JP",q:"你偏好的管理節奏是？",a:["標準清楚、定期檢核、如期收尾","保留空間、鼓勵自主、彈性調整"]},
+ {x:"AO",q:"看到業績機會時，你會？",a:["先出手接觸客戶，過程中修正","先判斷成功率與資源再行動"]},
+ {x:"AO",q:"新的銷售打法出現時，你會？",a:["先小規模試做，用結果驗證","先研究案例與風險再決定"]},
+ {x:"CH",q:"客訴現場氣氛緊張時，你通常？",a:["保持冷靜，快速拆解問題","先安撫客戶與同仁的情緒"]},
+ {x:"CH",q:"同仁遇到挫折來找你時，你會？",a:["穩住局面並提出下一步做法","先陪他說完，讓他感到被理解"]}
+];
+function getQuestions(mode){return mode==="work"?WORK_QUESTIONS:PRIVATE_QUESTIONS;}
+var AXES=["EI","SN","TF","JP","AO","CH"];
+var AXNAME={E:"外向",I:"內向",S:"實感",N:"直覺",T:"思考",F:"情感",J:"計畫",P:"彈性",A:"行動",O:"觀察",C:"冷靜",H:"溫暖"};
+var SUB={
+ A:{n:"行動型",d:"想到就做、先求有再求好，機會出現時你已經在路上。這份啟動力讓你總是搶得先機，但記得偶爾踩一下煞車。"},
+ O:{n:"觀察型",d:"先看清局勢再出手、謀定而後動，所以你出手往往很有準度。這份沉著是優勢，但別讓「再看看」變成「沒行動」。"},
+ C:{n:"冷靜型",d:"情緒穩定、越亂越冷靜，你是現場的定心丸。大家慌的時候，你的平靜就是團隊最重要的資產。"},
+ H:{n:"溫暖型",d:"自帶暖場效果，能快速讓人卸下心防。你的溫度是建立信任最快的捷徑，人們會因為你而留下來。"}
+};
+var AXM={
+ E:"你從與人互動中獲得能量，現場越熱絡你越有勁",
+ I:"你從獨處中恢復能量，重視深度勝過廣度",
+ S:"你重視具體事實與實際經驗，講求落地可行",
+ N:"你習慣看見趨勢與可能性，思考跳得快、看得遠",
+ T:"你做決定時優先看邏輯與效益，講道理、重公平",
+ F:"你做決定時優先考量人與關係，重感受、求和諧",
+ J:"你喜歡計畫明確、按表操課的節奏，完成事情才安心",
+ P:"你偏好保留彈性、隨機應變，臨場發揮是你的強項",
+ A:"你傾向先行動再修正，執行的啟動速度很快",
+ O:"你傾向先觀察再出手，判斷精準、不打沒把握的仗",
+ C:"你以冷靜沉穩面對壓力與混亂，是穩定軍心的存在",
+ H:"你以溫暖親和連結身邊的人，是拉近距離的高手"
+};
+/* ================= 16 型人格資料庫 ================= */
+var DB={
+ISTJ:{nm:"物流師",one:"說到做到、按部就班的可靠執行者。",core:"你重視責任與秩序，答應的事一定完成，是團隊裡最讓人放心的存在。你不追求華麗，只在乎把事情確實做好。",thk:"你以事實與經驗為依據，喜歡有憑有據，做判斷前會先確認規則與前例，討厭憑感覺亂下結論。",soc:"你話不多但很實在，屬於慢熱型，熟了之後非常講義氣，最受不了浮誇與空話。",wrk:"你是流程導向的選手，喜歡明確的 SOP 與目標，交辦事項使命必達，產出品質穩定到讓人想立牌位。",led:"你是以身作則型的領導者，靠紀律與標準帶人，制度建立能力強，但比較少給出情緒上的鼓勵。",str:"壓力大時你會變得固執、開始鑽牛角尖，而且習慣悶著自己扛，不太會主動求救。",st:["責任感極強，答應的事使命必達","執行品質穩定，細節把關精準","抗干擾力高，能長期穩定輸出"],bl:["不易變通，遇到規則外的狀況容易卡住","對新方法本能存疑，錯過改善機會","不擅表達情感，容易被誤會冷淡"],gr:["練習接受「夠好就好」，不必每件事都一百分","主動把肯定與感謝說出口，關係會更順","給新做法一次小規模實驗的機會"],sum:"你是讓一切如期發生的人。",quote:"把該做的事做好，就是最大的浪漫。",
+wt:"穩定型執行者",ss:"分析型銷售",ssd:"你用規格、數據與保固說服客人，誠實不誇大，客人會因為信任而一再回購，你的業績是「穩」出來的。",svc:"標準流程型服務，處理問題有條不紊，再麻煩的客訴流程交給你，主管最放心。",team:"你是團隊的定海神針，把例行庶務與庫存帳務顧好，讓夥伴可以放心衝外場。",kpi:"你緊盯數字與進度，達標靠的是每天穩定累積，而不是月底賭一波，是最讓主管安心的類型。",stuck:"遇到「規則沒寫到」的突發狀況，或需要彈性話術、看人說話的客人時，你容易當機。",wg:"練習「先回應人、再處理事」：遇到變化先深呼吸，問自己「目的是什麼」，而不是「規定是什麼」。",jobs:["門市顧問","副店長","庫存／行政管理","教育訓練（SOP 建置）"],fit:4,lp:3,
+pt:"穩定守護者",real:"你外表淡定，其實內心有自己的節奏與堅持，最討厭計畫被臨時打亂。你的安全感來自「一切都在掌握中」。",fr:"朋友眼中你是「活體行事曆」：約你一定準時到，托你辦事最安心，雖然你嘴上常念，但身體很誠實地把大家照顧好。",love:"你不太浪漫，但非常可靠。你的愛是用行動表現的：接送、修東西、記得對方隨口說過的小事。",fam:"你對家人有很深的責任感，習慣默默扛起家裡的大小事，只是幾乎不說出口，家人有時反而不知道你的付出。",emo:"情緒來的時候你會先壓下來，悶久了才一次爆發。其實早一點說出來，事情會簡單很多。",rec:"一個人整理房間、追固定在看的劇、照自己的步調過完一天，就是你最好的充電。",mis:"你容易被誤會「沒情緒、太死板」，其實你只是把感受放在心裡，用負責任的方式愛人。",care:"承諾、信任感，以及生活的秩序。對你來說，說到做到比什麼甜言蜜語都重要。",along:"給他明確的計畫與承諾，不要臨時放鳥；你給他一分穩定，他會用十倍的可靠回報你。",rem:"偶爾脫稿演出，世界不會塌，反而會多出一點驚喜。"},
+ISFJ:{nm:"守衛者",one:"默默把大家照顧好的暖心守護者。",core:"你細心、體貼、責任感強，總是先想到別人，連每個人的小習慣都默默記得。你的存在讓身邊的人感到安心。",thk:"你從經驗與他人需求出發思考，重視「以前是怎麼做的」與「大家會不會舒服」，判斷踏實又有人味。",soc:"你溫和有禮，是團體中的潤滑劑，不喜歡衝突，常常默默付出卻不邀功。",wrk:"你是細節控與服務魂的合體，把環境與客人照顧得無微不至，服務品質是門市的口碑來源。",led:"你是支持型領導，會照顧每個成員的狀態，但比較不敢開口要求與究責，容易自己累著。",str:"壓力大時你會往心裡吞，過度配合導致委屈不斷累積，最後身心一起疲憊。",st:["細心體貼，服務口碑極佳","忠誠穩定，是團隊最可靠的後盾","觀察力強，總能先一步發現需求"],bl:["不敢拒絕，常常被工作與人情塞滿","過度承擔，把別人的責任也扛起來","害怕衝突，問題容易越拖越大"],gr:["練習溫和但明確地說「不」","把自己的需求也排進行程表","記住：表達不同意見，不等於關係破裂"],sum:"你是讓人感到被照顧的那雙手。",quote:"溫柔不是軟弱，是一種選擇後的堅強。",
+wt:"關懷型顧問",ss:"關係型銷售",ssd:"你靠記住客人的需求與貼心服務成交，老客人與轉介紹是你的超能力，客人買的是你這個人。",svc:"你的同理心滿點，客人還沒開口你就先想到了，連奧客都常被你的真誠軟化。",team:"你是團隊的後勤支柱，誰狀況不好你第一個發現，總是默默補位、不聲張。",kpi:"你不愛逼數字，業績靠服務品質與回購撐起來；搭配主管給的明確目標拆解，你會更有方向感。",stuck:"被凹、被插單時不敢拒絕；月底衝刺需要主動開口要求客人時，你會猶豫很久。",wg:"把「幫客人做對決定」當成開口的理由——你不是在推銷，你是在照顧人，這樣你會敢講也講得好。",jobs:["門市顧問","客服專員","副店長","教育訓練（服務品質）"],fit:3,lp:3,
+pt:"貼心照顧者",real:"你把大量心力放在別人身上，自己的需求常常排在最後一位，安靜的付出就是你的語言。",fr:"朋友眼中你是「最會照顧人的那個」：聚會的水、面紙、行程通通是你準備的，少了你大家會瞬間失能。",love:"你用照顧表達愛，記得對方所有的喜好；但你也容易委屈自己成全對方，把不開心藏起來。",fam:"你是家裡的黏著劑，長輩小孩都喜歡你，家庭聚會少了你就辦不起來。",emo:"委屈習慣往肚裡吞，累積到臨界點會突然大爆發，或是默默疏遠。請早一點把感受說出來。",rec:"整理家裡、做點心、跟一兩個熟朋友安靜地吃飯聊天，是你最舒服的充電方式。",mis:"你常被誤會「沒意見、好說話」，其實你有想法，只是不想造成別人的麻煩。",care:"被需要、被珍惜，以及關係裡的安全感。一句真心的「謝謝你」可以讓你撐很久。",along:"主動關心他、記得他的付出並說出感謝，千萬不要把他的好當成理所當然。",rem:"在照顧全世界之前，先把自己排進名單裡。"},
+INFJ:{nm:"提倡者",one:"安靜卻有強大信念的洞察者。",core:"你外冷內熱，對人有深刻的理解力，做任何事背後都需要意義支撐。你人少話不多，但影響力很深。",thk:"你的直覺很強，常常「就是知道」，再用價值觀層層過濾；你想得深也想得遠，常常已經想到別人三步之後。",soc:"你習慣小圈深交，能秒懂別人的情緒，但自己的內心世界很少人真正進得去。",wrk:"你有使命感才有爆發力，擅長聽出客人真正的需求，給出量身訂做的建議，而不是制式話術。",led:"你是願景型導師，用理念凝聚人，溫柔而堅定；但你也容易把整個團隊的問題都揹在自己身上。",str:"壓力大時你會突然「關機」、消失去充電；長期吸收別人的情緒，會讓你默默內傷。",st:["洞察人心，看得見別人沒說出口的需求","有使命感，做認同的事爆發力驚人","表達有溫度，文字與談話能打進人心"],bl:["想太多，常被腦中小劇場消耗","完美主義，遲遲不敢出手","容易情緒耗竭，替所有人著想卻忘了自己"],gr:["練習把自己的需求說出口","接受 80 分就很好，先完成再完美","定期清空替別人扛的情緒垃圾"],sum:"你是替別人點燈、也該記得照亮自己的人。",quote:"安靜的人，往往看見最多。",
+wt:"教練型領導者",ss:"顧問型銷售",ssd:"你賣的不是商品，是理解。你能聽出客人沒說出口的顧慮，給出剛剛好的方案，成交得很安靜卻很深。",svc:"你的高敏感雷達能接住客人所有的不安，是處理情緒型客訴的隱藏高手。",team:"你是團隊的心靈導師，夥伴低潮第一個想找你，你也常在大家沒發現時默默調和氣氛。",kpi:"你在意質大於量，純數字壓力會讓你內耗；把 KPI 翻譯成「這個月幫助了幾個人」，你會跑得更遠。",stuck:"高壓衝量、硬推話術的文化會讓你懷疑人生，能量被快速榨乾。",wg:"設好情緒界線：下班就把別人的情緒還給世界。再把你的洞察寫成案例分享，你的影響力會放大十倍。",jobs:["教育訓練","門市顧問","店長（文化型）","人才發展"],fit:4,lp:4,
+pt:"靈魂傾聽者",real:"你看起來淡淡的，內心戲卻是 8K 高畫質。你對世界有很深的感受，只是不輕易示人。",fr:"朋友眼中你是「樹洞」：大家的秘密都存放在你這裡，但你的秘密，幾乎沒有人知道。",love:"你要的是深度不是數量，渴望靈魂層面的連結。曖昧期你想得很多，但一旦認定就非常長情。",fam:"你是家中的傾聽者與調解人，常常一個人吸收全家的情緒，記得也要找到自己的出口。",emo:"不開心你不會馬上說，會先消失沉澱；傳說中的「INFJ 式斷捨離」是真的，別讓在乎的人措手不及。",rec:"獨處、寫東西、散步、聽歌，把腦中的雜訊一格一格整理乾淨，是你回血的方式。",mis:"你常被誤會「高冷、難親近」，其實你只是把溫柔保留給值得的人。",care:"真誠、深度連結，以及這段關係有沒有意義。表面功夫對你毫無吸引力。",along:"給他足夠的獨處空間、跟他聊有深度的話題；他一旦打開心房，是世界上最忠誠的夥伴。",rem:"你不需要拯救每一個人，你自己的感受，也一樣重要。"},
+INTJ:{nm:"建築師",one:"先在腦中蓋好藍圖才動工的戰略家。",core:"你獨立、理性、目標感極強，永遠看得比別人遠一步，最受不了沒效率的事情。",thk:"你是系統化思考者，任何事都先在腦中建模：目標、路徑、資源、風險，全部推演一遍才出手。",soc:"你的社交講求品質不求數量，廢話會讓你耗電，深度對話才能讓你充電。",wrk:"你是策略導向的選手，擅長優化流程與制定打法；給你一個目標，你自己就會找出最短路徑。",led:"你是戰略型領導，方向感極強、標準很高；但要練習把「為什麼這樣做」翻譯給團隊聽。",str:"壓力大時你會變得更冷、更疏離，把自己關進腦中的堡壘，外人完全看不出你正在硬撐。",st:["戰略眼光，永遠多想三步","獨立解決問題，不用人盯","目標執行力強，說要做到就做到"],bl:["不耐煩低效率，容易讓人感到壓迫","講話太直接，常常無意間傷人","不易信任他人，什麼都想自己來"],gr:["練習授權與容錯，團隊才能長大","把話加上溫度再說出口，效果加倍","給關係多一點時間，別急著下結論"],sum:"你是把混亂變成系統的人。",quote:"先在腦中建立完整系統，再決定第一步該怎麼做。",
+wt:"戰略型店長",ss:"顧問型銷售",ssd:"你用邏輯與專業建立權威感，幫客人做出最優決策；高單價、複雜方案的比較分析，就是你的主場。",svc:"你解決問題又快又準，但記得：客人要先被安撫，才聽得進你的解法。",team:"你是團隊的大腦，擅長拆解目標、分配資源，最討厭開沒有結論的會。",kpi:"你把 KPI 當成系統優化題：找槓桿、抓轉換率、調整動線，數字就是你的儀表板。",stuck:"需要大量寒暄的社交場合，以及主管朝令夕改、邏輯不通的時候，你會非常痛苦。",wg:"你的方案通常是對的，但人不是只看對錯。先處理心情、再處理事情，你的影響力會直接翻倍。",jobs:["店長","區域主管","營運企劃","教育訓練（策略）"],fit:5,lp:5,
+pt:"理性規劃者",real:"你心中永遠有一張人生藍圖。獨處對你不是孤僻，而是充電兼作戰會議。",fr:"朋友眼中你是「人生顧問」：遇到重大決定都想問你的意見，唯一的問題是——你很難約。",love:"你慢熱而且挑，認定前評估很久；但一旦認定就極度專一，用幫對方解決問題來表達愛。",fam:"你用行動照顧家人：規劃保險、處理大小決策、把設備修好，只是甜話很少說出口。",emo:"情緒對你來說是「待處理的資訊」，你習慣自己消化，非常不喜歡被看到脆弱的一面。",rec:"一個人研究有興趣的主題、規劃未來、把房間或檔案整理成系統，你就滿血復活。",mis:"你常被誤會「冷漠、難搞」，其實你只是不想浪費彼此的時間。",care:"效率、成長，以及少數幾個真正懂你的人。",along:"跟他說話講重點、守時、尊重他的獨處時間，他就會把你寫進長期人生計畫裡。",rem:"不是所有事情都需要最優解，有些幸福，來自允許一點點失控。"},
+ISTP:{nm:"鑑賞家",one:"冷靜拆解問題的實戰派工匠。",core:"你動手能力強、臨場反應快，平常話少，但關鍵時刻最可靠的就是你。",thk:"你習慣邊做邊想，最重視「實際上有沒有用」；理論講一百遍，不如直接試一次。",soc:"你慢熟、走佛系社交路線，不主動但也不拒絕，跟你相處完全沒有壓力。",wrk:"你是故障排除之王，突發狀況越混亂你越冷靜；最怕的反而是冗長會議與文書作業。",led:"你是放手型領導，給方向、不囉嗦，用實力讓人服氣，但比較少主動關心成員的心情。",str:"壓力大時你會抽離、變得更沉默，需要動手做點什麼來釋放，而不是坐著談心。",st:["臨場應變力強，越亂越穩","技術理解快，上手速度驚人","情緒穩定，不被現場氣氛帶著走"],bl:["嫌麻煩，能省則省有時省過頭","不愛長期規劃，走一步算一步","表達太省字，讓人猜不透你"],gr:["把處理過程說出來，夥伴會更安心","給長期目標一次機會，複利很可觀","主動回報進度，省去很多誤會"],sum:"你是團隊的瑞士刀。",quote:"少說兩句，把事情做掉。",
+wt:"技術型問題解決者",ss:"分析型銷售",ssd:"你用實際示範與功能講解征服客人，「我直接用給你看」就是你的必殺技，專業感不用裝。",svc:"你是疑難雜症終結者：設定、故障、操作問題到你手上通通有解，客人會指名找你。",team:"你不搶功也不邀功，哪裡有洞就補哪裡，是夥伴心中最想要的神隊友。",kpi:"你對數字無感、但對任務有感；把 KPI 變成「今天要破的關卡」，你的引擎就會發動。",stuck:"被要求熱情寒暄、照本宣科背話術的時候，你會渾身不對勁。",wg:"你的專業就是信任感的來源。多補一句「為什麼我建議這個」，客單價會默默往上爬。",jobs:["門市顧問（技術線）","維修／後勤支援","賣場營運","副店長"],fit:3,lp:3,
+pt:"冷靜工匠",real:"你需要自由與空間，最自在的狀態是專注做自己有興趣的事，不被打擾。",fr:"朋友眼中你「沉默但靠譜」：平常訊息已讀亂回，但朋友真的有事，你永遠秒到現場。",love:"你不會講漂亮話，陪伴和動手幫忙就是你的情書；你最受不了被查勤跟情緒勒索。",fam:"你用實際行動照顧家人，家裡東西壞了，你就是終身保固中心。",emo:"你的情緒內建靜音模式，不爽就直接消失去做自己的事，等氣消了再回來。",rec:"騎車、運動、打電動、把東西拆開研究再裝回去——一個人放空對你最療癒。",mis:"你常被誤會「冷淡、不在乎」，其實你只是不擅長用嘴巴表達在乎。",care:"自由、空間，以及不被勉強的關係。",along:"不要逼他聊天、給他空間；他自然會用行動證明他有多在乎你。",rem:"偶爾把心裡話說出口，別讓在乎你的人永遠用猜的。"},
+ISFP:{nm:"探險家",one:"安靜溫柔、卻很有自己風格的生活藝術家。",core:"你感受力強、審美好，喜歡活在當下，用自己的步調過生活，不爭不搶卻很有存在感。",thk:"你跟著感受與價值觀走，不愛跟人爭辯，但心中自有一把很清楚的尺。",soc:"你溫和好相處，不搶話、不批判，是讓身邊人感到放鬆的存在。",wrk:"你重視工作的氛圍與美感，服務細膩有溫度；最怕高壓緊迫盯人的環境。",led:"你不愛當頭，但能用作品與態度影響人，是團隊低調的氣質擔當。",str:"壓力大時你會逃避與拖延，先躲起來，等情緒過了才慢慢回來面對。",st:["美感與品味出眾，質感自帶說服力","服務溫度高，客人對你毫無防備","配合度好，是最沒有稜角的隊友"],bl:["害怕衝突，重要的話常吞回去","容易拖延，越有壓力越想逃","目標感較弱，容易隨波逐流"],gr:["練習把真實想法說出來","把大目標切成今天就能做的小步驟","用喜歡的事帶動紀律，而不是硬逼自己"],sum:"你是把日常過成質感的人。",quote:"用自己的節奏，也能走到想去的地方。",
+wt:"質感型顧問",ss:"關係型銷售",ssd:"你的真誠沒有侵略性，客人不知不覺就卸下心防；配件與美型商品經你介紹，特別容易成交。",svc:"你溫柔有耐心，陌生客被你服務一次就變熟客；賣場陳列交給你，質感直接提升。",team:"你是安靜的暖場者，不爭不搶，默默把團隊氣氛照顧得很好。",kpi:"赤裸裸的數字會讓你緊張；把目標換算成「今天好好服務幾位客人」，你反而會超標。",stuck:"被當眾檢討、或被要求強推自己不認同的商品時，你的能量會瞬間歸零。",wg:"把你的美感變成武器：陳列、穿搭建議、開箱體驗都是你的差異化，沒有人模仿得來。",jobs:["門市顧問","陳列／視覺設計","客服","商品體驗大使"],fit:2,lp:2,
+pt:"安靜浪漫家",real:"你看起來隨和，其實內心很有主見，只是覺得很多事不值得爭。",fr:"朋友眼中你是「相處起來最舒服的人」：沒壓力、不批判，而且笑點很低。",love:"你是細水長流型，用小驚喜和安靜的陪伴表達愛；吵架時你會先消失冷靜，不是不在乎。",fam:"你是家中的小太陽，話不多但很貼心，默默記得每個人的喜好。",emo:"不開心你藏得很深，嘴上說沒事，其實需要時間自己慢慢消化。",rec:"拍照、聽音樂、布置房間、來一場一個人的小旅行，美好的小事就能讓你充飽電。",mis:"你常被誤會「沒想法、太隨性」，其實你只是不想為小事消耗關係。",care:"自在做自己、被溫柔對待，以及生活中那些微小卻確定的幸福。",along:"不要逼他立刻表態，溫柔地給他空間，他會慢慢把整顆心交給你。",rem:"你的感受值得被說出來；你不說，別人是真的不知道。"},
+INFP:{nm:"調停者",one:"外表安靜、內心住著整個宇宙的理想主義者。",core:"你溫柔、有同理心、重視意義與價值，再失望也忍不住繼續相信人性的美好。",thk:"你用價值觀思考世界，想像力豐富，常常一個念頭就在腦中演完一整部電影。",soc:"你慢熟但極度真誠，朋友不多但都是真心；你最受不了的就是虛偽。",wrk:"當你認同正在做的事，整個人會發光；共感與文字是你的天賦，最怕純粹逐利的環境。",led:"你是理念型的隊友，不愛管人，但你的真誠會默默感染整個團隊。",str:"壓力大時你會陷入自我懷疑與內耗，躲進自己的世界療傷，需要時間才走得出來。",st:["同理心極強，能接住每一種情緒","真誠有感染力，讓人想對你說真話","創意與文字能力佳，表達自帶溫度"],bl:["玻璃心，一句重話想三天","想得多做得少，靈感常常胎死腹中","界線模糊，容易被別人的情緒淹沒"],gr:["把靈感變成「今天就能做」的最小行動","練習課題分離：他的情緒不是你的責任","建立穩定的生活儀式，安頓自己"],sum:"你是溫柔而有信念的人。",quote:"心中有光的人，走到哪裡都不會迷路。",
+wt:"理念型顧問",ss:"關係型銷售",ssd:"你不會推銷，但你會「真心推薦」。客人買的是你的真誠，回購率會超乎所有人的想像。",svc:"你把每個客人當「人」而不是業績，特別能接住焦慮型、沒安全感的客人。",team:"你是團隊的良心，總在大家衝過頭時提醒初衷；氣氛不對勁，你永遠最先感覺到。",kpi:"你對冰冷數字過敏；把目標翻譯成「這個月幫了幾個人解決問題」，你會更有動力。",stuck:"高壓搶單文化、與你價值觀衝突的指令，會讓你嚴重內耗甚至想離開。",wg:"把「真誠」結構化：固定的提問流程＋你的溫度＝穩定的成交。感性需要一點骨架。",jobs:["門市顧問","客服","社群／文案","教育訓練（服務）"],fit:2,lp:2,
+pt:"溫柔夢想家",real:"你常常一個人想很多，對世界又失望又深愛；你的內心世界，比任何人想的都遼闊。",fr:"朋友眼中你是「最懂我的人」：跟你聊完天，心會變得柔軟，覺得自己被好好接住了。",love:"你愛得深也想得深，會在腦中預演一萬種劇情；你需要的是穩定的回應與安全感。",fam:"你是家裡的感性擔當，很在乎家人，卻常常不知道怎麼開口表達。",emo:"你的情緒像海，平靜的表面下有暗流；寫下來或找對的人說出來，才能真正消化。",rec:"寫字、看書、聽歌、放空幻想，或跟真正懂你的人深聊一場。",mis:"你常被誤會「想太多、太敏感」，其實你只是感受得比別人深一層。",care:"被理解、真誠的關係，以及做的事情有沒有意義。",along:"認真聽他說話、不要嘲笑他的夢想；他會把他的宇宙，分你一半。",rem:"想像很美，但記得挑一個夢想，把它拉進現實裡執行。"},
+INTP:{nm:"邏輯學家",one:"腦中隨時在跑模擬的好奇思考機。",core:"你求知慾爆棚、邏輯嚴謹，對「為什麼」的執著超過一切，世界在你眼中是一個待解的謎。",thk:"你習慣先拆解再重組，喜歡找出事物背後的原理，一鑽進去就容易忘記時間。",soc:"你的社交是省電模式，但聊到有興趣的主題會突然話變多，判若兩人。",wrk:"你是研究型選手，把產品搞得比誰都懂；最怕重複性工作與形式主義。",led:"你是智囊型角色，能看見別人看不到的盲點，但對「管人」這件事興趣缺缺。",str:"壓力大時你會躲進腦中、開始拖延逃避，表面看起來完全沒事，其實已經當機。",st:["邏輯分析強，能直搗問題根源","學習速度快，新知識秒上手","觀點獨到，常常一句話點醒全場"],bl:["拖延慣犯，死線是唯一生產力","想太多做太少，計畫永遠在腦中","不擅處理情緒場面，容易句點別人"],gr:["給每個想法設定交付死線","先求有再求好，完成勝過完美","練習用比喻把專業講到阿嬤都懂"],sum:"你是團隊的人肉知識庫。",quote:"搞懂原理，世界就沒那麼複雜。",
+wt:"分析型幕僚",ss:"分析型銷售",ssd:"你用知識量輾壓全場，客人怎麼問都問不倒你；理性比較型的客人，會直接被你圈粉。",svc:"你給的永遠是最正確的答案；只要記得客人有時要的是「安心」，不是一篇論文。",team:"你是團隊的活體 Google，疑難雜症大家都來問你，而你也真心樂於分享。",kpi:"把 KPI 當實驗：調整變因、觀察數據、迭代做法——遊戲化之後，你會玩出自己的心得。",stuck:"重複背話術、流於形式的 SOP、被要求營業式熱情的時候，你會靈魂出竅。",wg:"把你的知識輸出成教學：用一頁圖、三句話講懂一個功能，你會成為全店的鎮店之寶。",jobs:["門市顧問（專業線）","產品教育訓練","營運分析","後勤企劃"],fit:2,lp:3,
+pt:"深度思考者",real:"你腦中有一座永不停機的實驗室；別人看你在發呆，其實你正在想宇宙級的問題。",fr:"朋友眼中你是「行走的維基百科」：冷知識之王，同時也是已讀不回慣犯。",love:"你嘴上不浪漫，但會默默研究對方喜歡的東西；你照顧人的方式，是用知識和解決方案。",fam:"你對家人的愛藏在行動裡：幫忙做功課、比價、處理所有 3C 問題。",emo:"情緒對你像一個難解的 bug，你習慣先擱置；學著辨識並說出感受，是你的人生副本。",rec:"深夜研究有興趣的主題、打遊戲、看影片——一個人的時間就是你的氧氣。",mis:"你常被誤會「活在自己的世界」，其實你只是專注的點跟大家不一樣。",care:"自由探索的空間、智識上的共鳴，以及不被情緒勒索的關係。",along:"跟他聊有料的話題、給他足夠的空間，他會把你當成全世界最特別的存在。",rem:"想清楚很重要，但只有做下去，才會有真正的答案。"},
+ESTP:{nm:"企業家",one:"反應最快、敢衝敢拚的實戰王。",core:"你行動力爆表、抗壓性強，哪裡有挑戰哪裡就有你；你相信人生是用來體驗的。",thk:"你是當下導向的思考者，邊打邊調整，信奉「做了才知道」，臨場判斷是你的天賦。",soc:"你自來熟，是天生的氣氛製造機，跟誰都能聊上兩句，現場有你不會冷。",wrk:"你是戰場型選手，越忙越亢奮；成交的那一瞬間，就是你的多巴胺。",led:"你是帶頭衝鋒型領導，用戰績說話，團隊士氣被你一喊就點燃；但後勤與流程容易被你忽略。",str:"壓力來了你先衝再說，但也容易用玩樂麻痺自己，迴避真正需要面對的深層問題。",st:["行動力第一，想到就能做到","臨場反應快，突發狀況是你的主場","抗壓耐操，挫折恢復速度驚人"],bl:["衝動行事，有時先開槍再瞄準","不耐煩細節，容易跳過流程","對無聊零容忍，穩定期容易心癢"],gr:["重大決定前先數到十","把細節交給可靠的夥伴互補","練習把別人的話聽到最後一句"],sum:"你是天生的前鋒。",quote:"想那麼多幹嘛，先做再說！",
+wt:"衝鋒型銷售",ss:"衝鋒型銷售",ssd:"你節奏明快、敢開口敢成交，現場活動與檔期衝刺就是你的主舞台，氣勢就是你的武器。",svc:"你效率至上，客人的問題秒處理；只要注意別讓急性子變成「趕客人」。",team:"你是團隊的士氣擔當，你一喊衝，整個班的節奏都熱起來。",kpi:"數字對你來說就是計分板，你天生愛比賽；排行榜跟獎金制度，就是你的火箭燃料。",stuck:"冗長會議、文書作業、業績平淡的淡季，會讓你煩躁到想原地起跳。",wg:"短線爆發是你的天賦；練習客戶經營與回購維繫，你的業績會從一波波的浪，變成穩定的潮。",jobs:["門市銷售王牌","活動／檔期推廣","店長（戰鬥型）","業務開發"],fit:4,lp:4,
+pt:"熱血行動派",real:"你閒不下來，人生哲學是「體驗優先」；對你來說，無聊比累還可怕。",fr:"朋友眼中你是「揪了就到」的玩咖代表，有你在的場子，絕對不會乾。",love:"你是直球告白型，喜歡就追；相處一定要有趣，最怕關係變成例行公事。",fam:"你是家裡的開心果兼行動派，嘴硬心軟，家裡出事你永遠第一個跳出來。",emo:"你不爽當下發洩完就過了，不太記仇；但也因此比較少停下來，深入面對自己的情緒。",rec:"運動流汗、出門找朋友、來一場說走就走的小旅行，動起來你就活過來。",mis:"你常被誤會「不認真、玩咖」，其實你重情重義，只是表達方式比較跳。",care:"自由、刺激、當下的快樂，以及能一起冒險的夥伴。",along:"跟上他的節奏一起玩、少說教；他會把你當自己人，罩你到底。",rem:"慢下來不是浪費時間，有些風景，要停下來才看得到。"},
+ESFP:{nm:"表演者",one:"走到哪裡，就把氣氛帶到哪裡的開心果。",core:"你熱情、樂觀、感染力強，是天生的人來瘋；你最擅長的事，就是讓現場的人都笑出來。",thk:"你跟著感覺走，重視體驗與當下的感受，煩惱基本上不過夜。",soc:"你朋友超多，社交能量滿格，最怕的就是冷場與尷尬，所以你總是主動炒熱氣氛。",wrk:"你是體驗型銷售天才，能把賣場變成舞台；客人被你逗笑的那一刻，成交就完成一半了。",led:"你是氣氛型領導，團隊有你士氣不會低；但你討厭管紀律、當壞人，這部分需要搭檔。",str:"壓力大時你會用吃喝玩樂逃避，表面強顏歡笑，其實心裡正在下雨。",st:["感染力極強，情緒會傳染給全場","親和力滿點，三秒拉近距離","臨場魅力佳，示範與展演是天賦"],bl:["缺乏長期規劃，月光與拖延找上門","耳根子軟，容易被話術帶走","逃避嚴肅問題，問題越滾越大"],gr:["練習記帳與時間管理這兩個基本功","重要決定睡一晚再答覆","允許自己有不開心的時刻，不用一直發光"],sum:"你是人群中的太陽。",quote:"人生苦短，要笑著過。",
+wt:"舞台型銷售",ss:"衝鋒型銷售",ssd:"你的熱情會傳染：示範、體驗、現場活動由你主持，路過的人都會被你變成客人。",svc:"你把服務變成一場表演，客人記得你的笑容；指名找你的熟客，多到讓同事羨慕。",team:"你是團隊的開心果，新人最愛跟你的班；只要你在，氣氛就是好。",kpi:"你需要立即回饋，適合日目標與即時獎勵制；月底長跑型衝刺，記得找夥伴互相盯。",stuck:"安靜的文書作業，或連續被冷淡客人打槍時，你會像洩了氣的氣球。",wg:"魅力是天賦，專業要苦練：把產品知識練起來，你會從「討喜」升級成「不可取代」。",jobs:["門市銷售","活動主持","新人帶教（氣氛）","社群小編"],fit:3,lp:3,
+pt:"派對開心果",real:"你怕安靜也怕孤單；那張燦爛笑容的下面，其實很需要被肯定、被喜歡。",fr:"朋友眼中你是「行走的派對」：有你在保證好玩，你不在大家就提不起勁。",love:"你熱情直接，喜歡膩在一起，需要大量的互動與回應；冷戰對你是最重的傷害。",fam:"你是家庭聚會的主持人，長輩緣超好，總是把歡樂帶回家。",emo:"你的情緒來得快去得也快；但真正的難過你會藏起來，只給最親的人看。",rec:"跟朋友吃飯唱歌、逛街、看演唱會——人群就是你的無線充電座。",mis:"你常被誤會「沒深度、只會玩」，其實你對人的觀察細到可怕。",care:"快樂、陪伴、被喜歡，以及此刻身邊的這群人。",along:"陪他玩、也陪他聊心事；他低潮時別說教，先給一個擁抱。",rem:"你不需要隨時發光；偶爾當月亮，也很好。"},
+ENFP:{nm:"競選者",one:"點子永遠用不完的熱情火花。",core:"你好奇心爆棚、熱情有感染力，對人、對世界都充滿興趣，人生清單永遠在增加。",thk:"你是發散型天才，一個點子能生出十個，總能看到別人看不到的可能性。",soc:"你自來熟又真誠，三分鐘就能變朋友；但其實你也需要獨處回血，是隱藏版 I 人時刻。",wrk:"你創意與熱情兼具，開新局、帶氣氛、想企劃都行；你唯一的天敵是「無聊」。",led:"你是鼓舞型領導，畫願景的功力一流（而且你是真心相信）；執行與收尾，需要隊友補位。",str:"壓力大時你會焦慮亂竄，把行程排爆來逃避感受，然後在某個晚上突然斷電。",st:["創意爆發力強，點子源源不絕","感染力十足，能把冷場變熱場","適應變化快，新環境如魚得水"],bl:["三分鐘熱度，開始十件完成一件","不愛收尾，最後一哩路常掉棒","過度承諾，答應的比做得到的多"],gr:["一次最多追兩隻兔子","找計畫型夥伴互補收尾","把靈感先寫下來，每週只挑一個執行"],sum:"你是團隊的火種。",quote:"世界這麼好玩，怎麼能只活一種樣子。",
+wt:"氣氛型銷售王",ss:"關係型銷售",ssd:"你把聊天變成交：客人跟你聊完心情變好，順便就把方案辦了，轉介紹源源不絕。",svc:"你是把奧客聊成朋友的奇才，你的真誠與熱情，是最強的客訴滅火器。",team:"你是團隊的創意與活力來源，新企劃、新玩法，幾乎都是從你開始的。",kpi:"你是衝刺型選手，新檔期最有勁；後段疲乏期，需要儀式感與夥伴陪跑。",stuck:"重複性高、規定死板、沒有發揮空間的環境，會讓你像盆栽一樣慢慢枯萎。",wg:"練習「完成比完美重要」：把一個玩法做到底，你就會從漂亮的煙火，變成穩定的燈塔。",jobs:["門市銷售","行銷企劃","新店開發","教育訓練（激勵）"],fit:3,lp:4,
+pt:"自由探索者",real:"你嚮往自由、害怕被定型；你不是善變，是這個世界好玩的東西真的太多。",fr:"朋友眼中你是「人間精彩」：跟你出門，永遠會有計畫之外的有趣行程。",love:"你的熱戀期超甜，需要新鮮感也需要深度；最怕的是關係走到無話可說。",fam:"你是家裡的活力來源，鬼點子最多，總是拉著家人嘗試新事物。",emo:"你的情緒寫在臉上；低潮時會突然懷疑自己存在的意義，需要朋友接住你。",rec:"找懂你的朋友深聊、接觸新事物；偶爾你也需要人間蒸發，一個人安靜充電。",mis:"你常被誤會「不定性、不可靠」，其實你只是同時在乎的事情太多了。",care:"自由、可能性、真誠的連結，以及不被框住的人生。",along:"陪他探索、真心聽他說話、不要嘲笑他的點子；他會帶你看到更大的世界。",rem:"你不必什麼都要。選一件事深耕，你的自由反而會更大。"},
+ENTP:{nm:"辯論家",one:"唱反調是為了找到更好答案的鬼才。",core:"你腦筋動得超快、嘴上功夫一流，挑戰常規是你的日常；你不是愛吵架，是愛真理。",thk:"你習慣多角度思考，喜歡辯證與推翻，常常自己跟自己在腦中辯論。",soc:"你風趣健談，朋友覺得你又欠揍又有趣；跟你吵架的人，從來沒有贏過。",wrk:"你是開創型選手，談判、解題、想新玩法最在行；一成不變的工作會讓你窒息。",led:"你是變革型領導，敢挑戰舊制度、敢講真話；只要注意別把每場會議都變成辯論大賽。",str:"壓力大時你會用嘴炮與幽默掩飾，然後同時開十個新計畫來逃避眼前的問題。",st:["反應神速，臨場接招毫無死角","談判力強，僵局到你手上就有解","創新解題，總能想出第三條路"],bl:["愛抬槓，贏了道理輸了感情","虎頭蛇尾，熱情退得比來得快","不耐例行公事，基本功容易擺爛"],gr:["先肯定對方一句，再提出反駁","選一個戰場，打到底再開下一個","把點子交給能落地的夥伴一起完成"],sum:"你是規則的測試員、未來的開拓者。",quote:"最好的答案，永遠在下一個問題裡。",
+wt:"創新型開拓者",ss:"顧問型銷售",ssd:"你的臨場反應天下無敵：客人的每一個疑慮都是你的助攻，你最會把「不用了」聊成「好啊」。",svc:"你是化解爭議的辯才；只要記得——贏了道理，別輸了客人。",team:"你是團隊的腦力激盪器，你一開口，原本死氣沉沉的會議就活過來了。",kpi:"你會把 KPI 當成遊戲規則來研究，然後找出規則裡的最佳解，玩出別人想不到的打法。",stuck:"重複話術、照本宣科、不准質疑的環境，會讓你窒息到想翻桌。",wg:"你的點子需要「完成率」背書：每個月選一個想法做完它，你的影響力會超乎想像。",jobs:["業務開發","談判／企業客戶","新專案開發","店長（改革型）"],fit:4,lp:4,
+pt:"點子製造機",real:"你的腦永遠在轉，無聊是你人生最大的敵人；你嘴上沒在饒人，心裡其實很軟。",fr:"朋友眼中你是「最好笑也最氣人」的存在：跟你聊天永遠不冷場，但也永遠吵不贏你。",love:"你喜歡能跟你鬥嘴過招的對象，智性吸引力對你大於一切；抓太緊，你反而想逃。",fam:"你是家中的氣氛活寶兼吐槽擔當，最擅長用幽默化解全家的尷尬時刻。",emo:"你習慣用幽默包裝脆弱；你真正的心事，知道的人用一隻手數得出來。",rec:"跟聰明的朋友聊天辯論、研究新奇的事物、看雜七雜八的書。",mis:"你常被誤會「愛吵架、不正經」，其實辯論就是你表達在乎的方式。",care:"思想的自由、有趣的靈魂，以及不斷變化的可能性。",along:"接得住他的梗、跟他來回過招，他會認定你是天選之人。",rem:"不是每句話都需要反駁；有時候一句「你說得對」，更有力量。"},
+ESTJ:{nm:"總經理",one:"把目標變成結果的天生管理者。",core:"你果斷、務實、組織力強，是天生的秩序維護者；在你的地盤，事情不會掉在地上。",thk:"你的思考路徑是：目標、計畫、執行、檢核。標準明確，對就是對、錯就是錯。",soc:"你直來直往、講話有份量；朋友出事，你永遠是第一個出面處理的人。",wrk:"你是效率機器，最會建立制度與分工；你說會做到的事，就一定會做到。",led:"你是指揮型領導，賞罰分明、目標明確，團隊在你手上不會迷路；只要記得留一點溫度。",str:"壓力大時你會變得更想控制、更急躁，對團隊的容忍度直線下降。",st:["執行力頂尖，計畫到落地一條龍","組織管理強，排班分工安排得明明白白","責任感重，扛起來就不會放下"],bl:["過於強勢，容易讓人不敢說真話","對新做法接受度低，憑經驗否決","專注目標時，會忽略他人感受"],gr:["練習先聽完，再下指令","讚美要說出口，不要只放在心裡","容許團隊用不同的方式達成同一個目標"],sum:"你是讓目標成真的人。",quote:"把事情做對，把對的事做完。",
+wt:"執行型店長",ss:"衝鋒型銷售",ssd:"你明快專業、信心十足，客人會被你的氣場直接說服；你的成交動作，乾淨俐落不拖戲。",svc:"你處理問題明快果斷，客人最愛你那句「這個我來處理」；只要注意語氣放軟一點。",team:"你是天生的管理者：排班、分工、追蹤進度一手包辦，跟你同班最有安全感。",kpi:"你是 KPI 管理大師：數字拆解到人、到日，達標是基本款，超標才是你的目標。",stuck:"團隊散漫帶不動、上層決策反覆橫跳的時候，你會氣到內傷。",wg:"制度是你的強項，文化是你的功課：多問一句「你覺得呢？」，團隊會更死心塌地。",jobs:["店長","區域主管","營運管理","督導"],fit:5,lp:5,
+pt:"可靠主辦人",real:"你習慣扛起一切，「靠自己最實在」是你的人生信條；你的累，很少有人看見。",fr:"朋友眼中你是「團體裡的隊長」：旅行、聚餐、訂位、分帳，全部都是你在處理。",love:"你是務實長跑型，愛一個人就是把日子過好：規劃未來、扛起責任、給足安全感。",fam:"你是家中的支柱，大小事都你張羅；標準的刀子嘴、豆腐心。",emo:"你不示弱，壓力全部自己吞，然後用「更忙」來掩蓋情緒。",rec:"把待辦清單全部清空、去運動流一身汗、規劃下一個目標——掌控感就是你的療癒。",mis:"你常被誤會「兇、控制狂」，其實你只是著急著想把大家都照顧好。",care:"責任、承諾，以及家人朋友安穩的生活。",along:"肯定他的付出、偶爾配合他的計畫；他會把你的事，當成自己的事。",rem:"你不用永遠當最強的那一個；累了，也可以說出來。"},
+ESFJ:{nm:"執政官",one:"把團體凝聚起來的天生主人翁。",core:"你熱心、周到、重視和諧，照顧人是你的本能；你記得每個人的生日，和他們愛吃的東西。",thk:"你以人為本思考，凡事先想「大家會怎麼樣」，重視共識、人情與默契。",soc:"你人緣極好，是團體的核心人物；有你在的地方，就有歸屬感。",wrk:"你服務魂滿點，氣氛與客情都顧得好，是門市的人氣王；客人來店是為了看到你。",led:"你是大家長型領導，把團隊當家人帶，凝聚力極強；唯一的罩門是怕當壞人。",str:"壓力大時你會過度在意別人的評價，一句批評可以讓你難過很多天。",st:["親和力頂尖，是天生的人氣王","團隊凝聚力強，把同事變家人","服務細膩周到，客人感受得到用心"],bl:["太在意別人眼光，活得有點累","不敢究責，吃力不討好往肚裡吞","委屈累積不說，最後一次大爆發"],gr:["練習對事不對人，要求不等於翻臉","接受「不是每個人都會喜歡你」","委屈當天說，不要存到過期"],sum:"你是團隊的暖爐。",quote:"把人照顧好，事情自然就順了。",
+wt:"服務型店長",ss:"關係型銷售",ssd:"你是客情經營之王：客人變朋友、朋友帶朋友，你的業績，是用真心一筆一筆累積出來的。",svc:"你是服務界的模範生，貼心到客人想寫感謝信；你的回頭客數量，就是最好的證明。",team:"你是團隊的凝聚核心：聚餐你揪、新人你罩、每個人的生日你都記得。",kpi:"你在乎「團隊一起達標」勝過個人英雄主義，最適合擔任團體戰的隊長。",stuck:"需要嚴格究責、不得不得罪人的場合，你會壓力山大、徹夜難眠。",wg:"學會「溫柔而堅定」：開口要求不等於傷感情。你的好人緣，會因此升級成真正的領導力。",jobs:["店長","副店長","客服主管","教育訓練（新人照顧）"],fit:4,lp:4,
+pt:"氣氛帶動者",real:"你的快樂來自身邊的人都好好的；但你也很容易，被別人的一句話影響一整天。",fr:"朋友眼中你是「團體的媽媽兼里長」：沒有你，聚會根本辦不起來。",love:"你是照顧型情人，把對方的生活打理得好好的；你需要的回報很簡單——被重視、被回應。",fam:"你是家族活動的總召，長輩最愛你；把全家人聚在一起，是你的使命。",emo:"委屈你會先笑著吞下去；你最需要的，是有人主動發現你也累了。",rec:"跟好友聚餐聊天、整理家裡、為喜歡的人準備小東西，付出本身就是你的充電。",mis:"你常被誤會「愛管閒事」，其實你只是怕有人沒被照顧到。",care:"關係的和諧、被需要與被感謝，以及大家都平平安安。",along:"記得謝謝他的好、主動關心他的近況；他會把你寵成全世界最幸福的人。",rem:"別人的眼光是參考用的，不是你人生的成績單。"},
+ENFJ:{nm:"主人公",one:"天生會帶人、會暖場的領袖型暖心擔當。",core:"你有魅力、有同理心，最特別的天賦是：能看見每個人的潛力，然後把它點燃。",thk:"你以「人」和「願景」思考，擅長換位思考，腦中常駐的問題是「怎麼讓大家變得更好」。",soc:"你是人群中的磁鐵，演講與帶氣氛是天賦；朋友都把你當成人生教練。",wrk:"你團隊優先，最會帶新人與激勵士氣；客人與夥伴，都會不知不覺被你圈粉。",led:"你是教練型領導的天花板：願景與溫度兼具；唯一的問題是，你把所有人的課題都揹在身上。",str:"壓力大時你會過度付出直到耗竭，而且很難開口求助，因為你怕讓任何人失望。",st:["領導魅力強，大家自然願意跟著你","擅長激勵他人，能點燃整個團隊","溝通表達力佳，一席話能改變一個人"],bl:["過度承擔，把別人的人生當自己的責任","有討好傾向，難以拒絕請求","長期忽略自己的需求與疲憊"],gr:["練習說出「我也需要幫忙」","課題分離：他的人生，終究是他的","行事曆裡固定保留「只屬於自己」的時間"],sum:"你是點亮別人的人。",quote:"一個人走得快，一群人走得遠。",
+wt:"團隊型教練",ss:"顧問型銷售",ssd:"你賣的是信任與願景：客人覺得你是真心為他好，所以大單與長期客戶，特別容易跟著你。",svc:"你的服務是讀心等級：客人的猶豫你都懂；被你服務過一次，他會記得一輩子。",team:"你是天生的隊長：帶新人、做訓練、凝聚士氣樣樣行，夥伴的成長就是你的成就感。",kpi:"你最擅長把冷冰冰的目標，翻譯成團隊的共同夢想，然後帶著大家一起衝過終點線。",stuck:"團隊內鬨、或必須做出得罪人的裁決時，你會輾轉難眠好幾天。",wg:"你的天賦是放大別人；記得也要安排「放大自己」的舞台與時間，你值得。",jobs:["店長","教育訓練","區域主管","人才發展"],fit:5,lp:5,
+pt:"溫暖陪伴者",real:"你總是先接住別人，自己的情緒卻常常排隊排到過期；你是大家的光，也需要自己的光。",fr:"朋友眼中你是「人生導師兼行動暖爐」：失戀、迷惘、低潮，大家第一個想到的都是你。",love:"你是全心投入型，把對方放在很前面的位置；你的功課是——也讓自己被照顧。",fam:"你是家中的溝通橋樑，誰跟誰吵架，最後都是你出面調解。",emo:"你習慣消化所有人的情緒，自己的低潮卻報喜不報憂；你也有資格脆弱。",rec:"跟摯友深聊、幫助別人會讓你獲得能量；但記得也要練習獨處放空，不為任何人。",mis:"你常被誤會「太雞婆」或「太假」，其實你的關心，百分之百是真心。",care:"身邊的人是否幸福、關係的深度，以及自己有沒有為世界帶來一點正面的影響。",along:"偶爾反過來照顧他，問一句「那你呢？你還好嗎？」——他會感動很久很久。",rem:"你值得被照顧。你不只是照顧別人的那個人。"},
+ENTJ:{nm:"指揮官",one:"目標鎖定就全速前進的天生統帥。",core:"你企圖心強、決斷力高，效率與成長是你的信仰；你存在的地方，就會自動出現方向。",thk:"你是戰略與執行的雙引擎：看得到大局、也抓得到重點，決策又快又準。",soc:"你氣場強大，社交帶有目的性；你欣賞強者，對玻璃心比較沒有耐心。",wrk:"你是開疆闢土型選手，最會搶目標、建打法、養出強的團隊；平庸會讓你渾身難受。",led:"你是統帥型領導：方向明確、節奏明快，跟著你有肉吃；但你的標準，也真的很硬。",str:"壓力大時你會變得更獨裁、更工作狂，把脆弱鎖進保險箱，鑰匙丟掉。",st:["決斷力強，關鍵時刻敢拍板","目標導向，使命必達不找藉口","天生統帥格局，能帶出強團隊"],bl:["太強勢，團隊有話不敢說","缺乏耐心，等不及別人跟上","輕忽情感需求，認為談感受浪費時間"],gr:["練習等別人跟上來，慢即是快","用提問代替命令：「你會怎麼做？」","承認脆弱不會掉價，反而讓人更願意跟隨"],sum:"你是天生的開路者。",quote:"目標不會自己達成，所以我來了。",
+wt:"指揮型領導者",ss:"衝鋒型銷售",ssd:"你的氣場就是話術：你的自信讓客人相信「跟你買就對了」。大客戶與高難度目標，是你的養分。",svc:"問題到你手上，就是被解決的命；你的效率讓客人安心，記得最後補一句溫暖的關心。",team:"你帶的班，目標就是會達成；夥伴對你又怕又服，因為你最狠的對象永遠是自己。",kpi:"你要的不只是達標，是制霸：拆數字、定打法、盯節奏，一條龍全包。",stuck:"平庸的環境、沒有挑戰性的目標，會讓你失去耐性，開始物色下一個戰場。",wg:"力量要配上溫度：學會慶祝小勝利、公開讚美夥伴，你會從「強者」進化成「領袖」。",jobs:["店長","區域主管","營運主管","新事業開發"],fit:5,lp:5,
+pt:"目標推進者",real:"你的人生是一場攻略，停下來反而讓你不安；但人生不是只有主線任務。",fr:"朋友眼中你是「狠角色」：平常嘴硬，但關鍵時刻最罩的就是你。",love:"你強勢但專一，會把對方的未來一起寫進你的人生規劃；你的功課是學會在愛裡示弱。",fam:"你用成就與安排照顧家人，是全家最堅實的靠山。",emo:"你把脆弱當成最高機密，再累也只說「還好」；你需要一個可以卸下盔甲的人。",rec:"運動、研究投資或新目標、跟強者交流過招，進步的感覺就是你的多巴胺。",mis:"你常被誤會「霸道、難相處」，其實你對自己，比對任何人都狠。",care:"成長、效率，以及值得敬重的對手與夥伴。",along:"跟他說話直接、有料、跟得上節奏；他會把你寫進他的人生計畫裡。",rem:"慢，有時候是另一種快。"}
+};
+
+/* ================= 工具 ================= */
+function $(id){return document.getElementById(id)}
+var LS={
+ get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+ set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+ del:function(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+function J(s,fb){if(!s)return fb;try{var v=JSON.parse(s);return (v===null||v===undefined)?fb:v}catch(e){return fb}}
+function vib(p){try{if(navigator&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var toastTimer=null;
+function toast(msg){
+ var t=$("toast");if(!t)return;
+ t.textContent=msg;t.classList.add("on");
+ if(toastTimer)clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){t.classList.remove("on")},2200);
+}
+/* 彈窗 */
+var modalCb=null,modalCancelCb=null;
+function showModal(title,text,okText,cancelText,okCb,cancelCb){
+ $("mTitle").textContent=title;$("mText").textContent=text;
+ $("mOk").textContent=okText||"確定";$("mCancel").textContent=cancelText||"取消";
+ modalCb=okCb||null;modalCancelCb=cancelCb||null;
+ $("modal").classList.add("on");
+}
+function hideModal(){$("modal").classList.remove("on")}
+/* 頁面切換 */
+var PAGES=["page-home","page-quiz","page-result","page-history"];
+function showPage(id){
+ for(var i=0;i<PAGES.length;i++){var p=$(PAGES[i]);if(p)p.classList.toggle("on",PAGES[i]===id)}
+ try{window.scrollTo(0,0)}catch(e){}
+}
+/* 主題 */
+function applyTheme(light){
+ document.body.classList.toggle("light",!!light);
+ var b=$("themeBtn");if(b)b.textContent=light?"☾":"☀";
+ LS.set("pwr_theme",light?"1":"0");
+}
+/* ================= 測驗流程 ================= */
+var quiz={mode:"",order:[],ans:[],idx:0};
+function shuffle(arr){
+ for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}
+ return arr;
+}
+function saveProg(){
+ LS.set("pwr_prog_"+quiz.mode,JSON.stringify({mode:quiz.mode,order:quiz.order,ans:quiz.ans,idx:quiz.idx,v:2}));
+}
+function clearProg(){LS.del("pwr_prog_"+quiz.mode)}
+function startQuiz(mode,resumeData){
+ if(resumeData){
+  quiz.mode=resumeData.mode;quiz.order=resumeData.order;quiz.ans=resumeData.ans;quiz.idx=resumeData.idx||0;
+  var qs=getQuestions(quiz.mode);
+  if(quiz.idx>=qs.length)quiz.idx=qs.length-1;
+ }else{
+  quiz.mode=mode;
+  var qs=getQuestions(mode);
+  var idxArr=[];for(var i=0;i<qs.length;i++)idxArr.push(i);
+  quiz.order=shuffle(idxArr);
+  quiz.ans=[];for(var k=0;k<qs.length;k++)quiz.ans.push(-1);
+  quiz.idx=0;
+  saveProg();
+ }
+ renderQ();
+ showPage("page-quiz");
+}
+function renderQ(){
+ var qs=getQuestions(quiz.mode);
+ var n=quiz.idx,total=qs.length;
+ var q=qs[quiz.order[n]];
+ $("qCount").textContent="第"+(n+1)+"題 / 共"+total+"題";
+ var pct=Math.round(((n)/total)*100);
+ var done=0;for(var i=0;i<quiz.ans.length;i++)if(quiz.ans[i]>-1)done++;
+ var fillPct=Math.round((done/total)*100);
+ $("qPct").textContent=fillPct+"%";
+ $("qBar").style.width=Math.max(3,fillPct)+"%";
+ $("qMode").textContent=quiz.mode==="work"?"工作版":"私下版";
+ $("qText").textContent=q.q;
+ $("optAText").textContent=q.a[0];
+ $("optBText").textContent=q.a[1];
+ $("optA").classList.toggle("sel",quiz.ans[n]===0);
+ $("optB").classList.toggle("sel",quiz.ans[n]===1);
+ $("btnPrev").disabled=(n===0);
+ $("btnPrev").style.opacity=(n===0)?".4":"1";
+ $("btnNext").textContent=(n===total-1)?"完成測驗 →":"下一題 →";
+}
+var advTimer=null;
+function selectOpt(i){
+ quiz.ans[quiz.idx]=i;
+ $("optA").classList.toggle("sel",i===0);
+ $("optB").classList.toggle("sel",i===1);
+ vib(10);
+ saveProg();
+ if(advTimer)clearTimeout(advTimer);
+ advTimer=setTimeout(function(){advTimer=null;goNext()},260);
+}
+function goNext(){
+ if(quiz.ans[quiz.idx]===-1){toast("請先選擇一個答案");return}
+ if(quiz.idx<getQuestions(quiz.mode).length-1){quiz.idx++;saveProg();renderQ()}
+ else{
+  var miss=-1;
+  for(var i=0;i<quiz.ans.length;i++){if(quiz.ans[i]===-1){miss=i;break}}
+  if(miss>-1){quiz.idx=miss;saveProg();renderQ();toast("還有題目未作答");return}
+  finish();
+ }
+}
+function goPrev(){
+ if(advTimer){clearTimeout(advTimer);advTimer=null}
+ if(quiz.idx>0){quiz.idx--;saveProg();renderQ()}
+}
+/* ================= 計分 ================= */
+function computePct(ans,order){
+ var cnt={EI:[0,0],SN:[0,0],TF:[0,0],JP:[0,0],AO:[0,0],CH:[0,0]};
+ for(var i=0;i<ans.length;i++){
+  var q=getQuestions(quiz.mode)[order[i]];
+  if(ans[i]===0)cnt[q.x][0]++;
+  cnt[q.x][1]++;
+ }
+ function p(ax){return Math.round(cnt[ax][0]/Math.max(1,cnt[ax][1])*100)}
+ return {E:p("EI"),S:p("SN"),T:p("TF"),J:p("JP"),A:p("AO"),C:p("CH")};
+}
+function codeFromPct(pct){
+ var mbti=(pct.E>=50?"E":"I")+(pct.S>=50?"S":"N")+(pct.T>=50?"T":"F")+(pct.J>=50?"J":"P");
+ var s1=pct.A>=50?"A":"O",s2=pct.C>=50?"C":"H";
+ return {mbti:mbti,s1:s1,s2:s2,code:mbti+"-"+s1+"-"+s2};
+}
+function radarFromPct(pct){
+ var e=pct.E,s=pct.S,t=pct.T,j=pct.J,a=pct.A,c=pct.C;
+ var n=100-s,f=100-t,p=100-j,h=100-c;
+ function cl(v){return Math.round(Math.min(100,Math.max(18,v)))}
+ return [
+  {n:"領導力",v:cl(e*.3+t*.25+j*.25+a*.2)},
+  {n:"銷售力",v:cl(e*.4+f*.3+a*.3)},
+  {n:"執行力",v:cl(j*.45+s*.35+c*.2)},
+  {n:"創造力",v:cl(n*.5+p*.3+a*.2)},
+  {n:"人際力",v:cl(e*.35+f*.4+h*.25)},
+  {n:"穩定度",v:cl(s*.3+j*.3+c*.4)}
+ ];
+}
+function tendency(domPct){
+ if(domPct>=78)return "非常明顯";
+ if(domPct>=64)return "明顯傾向";
+ if(domPct>52)return "輕微傾向";
+ return "接近平衡";
+}
+/* ================= 結果建構 ================= */
+function buildResult(pct,mode,dateISO){
+ var cd=codeFromPct(pct);
+ var t=DB[cd.mbti];
+ return {pct:pct,mode:mode,date:dateISO||new Date().toISOString(),mbti:cd.mbti,s1:cd.s1,s2:cd.s2,code:cd.code,t:t,radar:radarFromPct(pct)};
+}
+function fmtDate(iso){
+ try{
+  var d=new Date(iso);
+  function z(x){return x<10?"0"+x:x}
+  return d.getFullYear()+"/"+z(d.getMonth()+1)+"/"+z(d.getDate())+" "+z(d.getHours())+":"+z(d.getMinutes());
+ }catch(e){return ""}
+}
+function starHTML(n){
+ var h="";
+ for(var i=1;i<=5;i++)h+=(i<=n)?"★":"<span class=\"off\">★</span>";
+ return "<span class=\"stars\">"+h+"</span>";
+}
+function radarSVG(radar){
+ var cx=150,cy=140,R=100;
+ function pt(i,r){
+  var ang=-Math.PI/2+i*Math.PI/3;
+  return (cx+r*Math.cos(ang)).toFixed(1)+","+(cy+r*Math.sin(ang)).toFixed(1);
+ }
+ var grids="",ringPcts=[.25,.5,.75,1];
+ for(var g=0;g<ringPcts.length;g++){
+  var ptsArr=[];
+  for(var i=0;i<6;i++)ptsArr.push(pt(i,R*ringPcts[g]));
+  grids+="<polygon points=\""+ptsArr.join(" ")+"\" fill=\"none\" stroke=\"rgba(170,179,204,.22)\" stroke-width=\"1\"/>";
+ }
+ var spokes="";
+ for(var i2=0;i2<6;i2++){
+  spokes+="<line x1=\""+cx+"\" y1=\""+cy+"\" x2=\""+pt(i2,R).split(",")[0]+"\" y2=\""+pt(i2,R).split(",")[1]+"\" stroke=\"rgba(170,179,204,.18)\" stroke-width=\"1\"/>";
+ }
+ var dataPts=[];
+ for(var i3=0;i3<6;i3++)dataPts.push(pt(i3,R*radar[i3].v/100));
+ var labels="";
+ for(var i4=0;i4<6;i4++){
+  var lp=pt(i4,R+24).split(",");
+  labels+="<text x=\""+lp[0]+"\" y=\""+lp[1]+"\" text-anchor=\"middle\" dominant-baseline=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\" opacity=\".85\">"+radar[i4].n+"</text>";
+ }
+ var dots="";
+ for(var i5=0;i5<6;i5++){
+  var dp=dataPts[i5].split(",");
+  dots+="<circle cx=\""+dp[0]+"\" cy=\""+dp[1]+"\" r=\"3.5\" fill=\"#F6C45B\"/>";
+ }
+ return "<svg viewBox=\"0 0 300 285\" width=\"100%\" style=\"max-width:330px;color:var(--text)\" role=\"img\" aria-label=\"六維能力雷達圖\">"
+  +grids+spokes
+  +"<polygon points=\""+dataPts.join(" ")+"\" fill=\"rgba(255,103,0,.30)\" stroke=\"#FF6700\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>"
+  +dots+labels+"</svg>";
+}
+function axisHTML(letter1,letter2,p1){
+ var p2=100-p1;
+ var domLetter=p1>=50?letter1:letter2;
+ var domPct=p1>=50?p1:p2;
+ var fillLeft=p1>=50;
+ var bar=fillLeft
+  ?"<i style=\"left:0;width:"+Math.max(6,p1)+"%\"></i>"
+  :"<i class=\"right\" style=\"right:0;width:"+Math.max(6,p2)+"%\"></i>";
+ return "<div class=\"axis\">"
+  +"<div class=\"lab\"><span>"+letter1+" "+AXNAME[letter1]+" "+p1+"%</span><span class=\"mid\">VS</span><span>"+p2+"% "+AXNAME[letter2]+" "+letter2+"</span></div>"
+  +"<div class=\"bar\">"+bar+"</div>"
+  +"<div class=\"verdict\"><span>"+esc(AXM[domLetter])+"</span><b>"+domLetter+" "+domPct+"%・"+tendency(domPct)+"</b></div>"
+  +"</div>";
+}
+function itemHTML(h,body,isBig){
+ return "<div class=\"item\"><div class=\"it-h\">"+h+"</div>"+(isBig?("<p class=\"big\">"+body+"</p>"):("<p>"+body+"</p>"))+"</div>";
+}
+function chapHTML(no,title,paras){
+ var ps="";
+ for(var i=0;i<paras.length;i++)ps+=paras[i];
+ return "<div class=\"card chap\"><div class=\"ch-eyebrow\">CHAPTER "+no+"</div><h4>"+title+"</h4>"+ps+"</div>";
+}
+function P(s){return "<p>"+esc(s)+"</p>"}
+function renderResult(res){
+ var t=res.t,pct=res.pct,isWork=res.mode==="work";
+ var repNo="PWR-"+Date.now().toString(36).toUpperCase();
+ var html="";
+ /* 報告抬頭 */
+ html+="<div class=\"report-head\"><span>報告編號 "+repNo+"<br>"+fmtDate(res.date)+"</span>"
+  +"<span class=\"badge "+(isWork?"work":"priv")+"\">"+(isWork?"工作版報告":"私下版報告")+"</span></div>";
+ /* 主視覺 */
+ html+="<div class=\"card hero-result\">"
+  +"<div class=\"code\">"+res.code+"</div>"
+  +"<div class=\"name\">"+esc(t.nm)+"・"+esc(SUB[res.s1].n)+"・"+esc(SUB[res.s2].n)+"</div>"
+  +"<div class=\"title-chips\"><span>工作人格 <b>"+esc(t.wt)+"</b></span><span>生活人格 <b>"+esc(t.pt)+"</b></span></div>"
+  +"<div class=\"kv\">"
+  +"<div>主人格<b>"+res.mbti+" "+esc(t.nm)+"</b></div>"
+  +"<div>副人格<b>"+esc(SUB[res.s1].n)+" × "+esc(SUB[res.s2].n)+"</b></div>"
+  +"<div>一句話<b style=\"font-size:13.5px;font-weight:600\">"+esc(t.one)+"</b></div>"
+  +"<div>測驗模式<b>"+(isWork?"工作中的你":"生活中的你")+"</b></div>"
+  +"</div></div>";
+ /* 雷達 */
+ var lg="";
+ for(var r=0;r<res.radar.length;r++)lg+="<div>"+res.radar[r].n+"<b>"+res.radar[r].v+"</b></div>";
+ html+="<div class=\"sec-title\">SIX-AXIS RADAR・六維能力雷達</div>"
+  +"<div class=\"card\"><div class=\"radar-wrap\">"+radarSVG(res.radar)+"</div>"
+  +"<div class=\"radar-legend\">"+lg+"</div></div>";
+ /* 能量分析 */
+ html+="<div class=\"sec-title\">ENERGY ANALYSIS・能量分析</div><div class=\"card\">"
+  +axisHTML("E","I",pct.E)+axisHTML("S","N",pct.S)+axisHTML("T","F",pct.T)
+  +axisHTML("J","P",pct.J)+axisHTML("A","O",pct.A)+axisHTML("C","H",pct.C)
+  +"</div>";
+ /* 模式分析 */
+ if(isWork){
+  var jobsChips="<div class=\"chips\">";
+  for(var jx=0;jx<t.jobs.length;jx++)jobsChips+="<span>"+esc(t.jobs[jx])+"</span>";
+  jobsChips+="</div>";
+  html+="<div class=\"sec-title\">WORK PROFILE・工作中的你</div><div class=\"card\">"
+   +itemHTML("銷售風格","<span class=\"big\">"+esc(t.ss)+"</span><br>"+esc(t.ssd))
+   +itemHTML("客戶服務風格",esc(t.svc))
+   +itemHTML("團隊合作風格",esc(t.team))
+   +itemHTML("壓力反應",esc(t.str))
+   +itemHTML("領導潛力",starHTML(t.lp)+"<br>"+esc(t.led))
+   +itemHTML("店長適性",starHTML(t.fit))
+   +"<div class=\"item\"><div class=\"it-h\">適合職位</div>"+jobsChips+"</div>"
+   +itemHTML("KPI 管理風格",esc(t.kpi))
+   +itemHTML("容易卡關情境",esc(t.stuck))
+   +itemHTML("工作成長建議",esc(t.wg))
+   +"</div>";
+ }else{
+  html+="<div class=\"sec-title\">LIFE PROFILE・生活中的你</div><div class=\"card\">"
+   +itemHTML("真實個性",esc(t.real))
+   +itemHTML("朋友眼中的你",esc(t.fr))
+   +itemHTML("感情互動模式",esc(t.love))
+   +itemHTML("家人相處模式",esc(t.fam))
+   +itemHTML("情緒壓力反應",esc(t.emo))
+   +itemHTML("休息充電方式",esc(t.rec))
+   +itemHTML("容易被誤解的地方",esc(t.mis))
+   +itemHTML("真正在乎的事",esc(t.care))
+   +itemHTML("適合的相處方式",esc(t.along))
+   +itemHTML("給自己的提醒",esc(t.rem))
+   +"</div>";
+ }
+ /* 十章報告 */
+ html+="<div class=\"sec-title\">FULL REPORT・完整顧問報告</div>";
+ html+=chapHTML("01","人格總覽",[
+  P(t.one),P(t.core),
+  P("副人格組合：「"+SUB[res.s1].n+" × "+SUB[res.s2].n+"」。"+SUB[res.s1].d),
+  P(SUB[res.s2].d)
+ ]);
+ html+=chapHTML("02","思考模式分析",[
+  P(t.thk),
+  P(AXM[pct.S>=50?"S":"N"]+"（"+(pct.S>=50?"S "+pct.S:"N "+(100-pct.S))+"%，"+tendency(Math.max(pct.S,100-pct.S))+"）。"),
+  P(AXM[pct.T>=50?"T":"F"]+"（"+(pct.T>=50?"T "+pct.T:"F "+(100-pct.T))+"%，"+tendency(Math.max(pct.T,100-pct.T))+"）。這兩個傾向疊加，形成你獨特的判斷風格。")
+ ]);
+ html+=chapHTML("03","人際互動分析",[
+  P(t.soc),
+  P(AXM[pct.E>=50?"E":"I"]+"（"+(pct.E>=50?"E "+pct.E:"I "+(100-pct.E))+"%）。"),
+  P(AXM[pct.C>=50?"C":"H"]+"，這讓你在人群中有自己鮮明的存在感。")
+ ]);
+ html+=chapHTML("04","工作風格分析",[
+  P(t.wrk),
+  P(AXM[pct.J>=50?"J":"P"]+"（"+(pct.J>=50?"J "+pct.J:"P "+(100-pct.J))+"%）。"),
+  P(AXM[pct.A>=50?"A":"O"]+"，這決定了你在現場的出手節奏。")
+ ]);
+ html+=chapHTML("05","領導潛力分析",[
+  P(t.led),
+  P("綜合六維評估，你的領導力指數為 "+res.radar[0].v+" 分、執行力 "+res.radar[2].v+" 分、人際力 "+res.radar[4].v+" 分。"),
+  P("領導不只有一種樣子。指揮是領導、陪伴是領導、把標準做出來讓人跟隨，也是領導。找到屬於你的領導語言，影響力自然會長出來。")
+ ]);
+ html+=chapHTML("06","壓力反應分析",[
+  P(t.str),
+  P(AXM[pct.C>=50?"C":"H"]+"。壓力來臨時，這個特質會先被放大，請特別留意自己的訊號。"),
+  P("給你的減壓原則：先照顧狀態、再處理事情。狀態對了，效率與判斷力自然回來。")
+ ]);
+ html+=chapHTML("07","優勢分析",[
+  P("一、"+t.st[0]),P("二、"+t.st[1]),P("三、"+t.st[2]),
+  "<p class=\"note\">優勢用對地方是天賦，用錯地方會變成慣性。讓優勢出現在對的場景，就是高手與普通人的差別。</p>"
+ ]);
+ html+=chapHTML("08","風險與盲點",[
+  P("一、"+t.bl[0]),P("二、"+t.bl[1]),P("三、"+t.bl[2]),
+  "<p class=\"note\">盲點不是缺陷，而是還沒被照亮的地方。看見它的那一刻，它對你的影響力就開始下降。</p>"
+ ]);
+ html+=chapHTML("09","成長建議",[
+  P("一、"+t.gr[0]),P("二、"+t.gr[1]),P("三、"+t.gr[2]),
+  "<p class=\"note\">建議從其中一項開始，持續 21 天，再加入下一項。小幅度、高頻率的調整，遠勝一次性的大改造。</p>"
+ ]);
+ html+=chapHTML("10","一句話總結",[
+  P(t.sum),
+  "<div class=\"quote\">"+esc(t.quote)+"</div>"
+ ]);
+ $("resultRoot").innerHTML=html;
+ currentRes=res;
+ showPage("page-result");
+}
+/* ================= 完成與動畫 ================= */
+var currentRes=null;
+function finish(){
+ var pct=computePct(quiz.ans,quiz.order);
+ var res=buildResult(pct,quiz.mode,new Date().toISOString());
+ /* 保存 */
+ LS.set("pwr_last",JSON.stringify({pct:pct,m:res.mode,d:res.date}));
+ var his=J(LS.get("pwr_history"),[]);
+ his.unshift({d:res.date,m:res.mode,code:res.code,pct:pct,v:2});
+ if(his.length>5)his=his.slice(0,5);
+ LS.set("pwr_history",JSON.stringify(his));
+ clearProg();
+ /* 動畫 */
+ var ov=$("analyzing");ov.classList.add("on");
+ var steps=$("anSteps").children;
+ for(var i=0;i<steps.length;i++){steps[i].classList.remove("on","done")}
+ vib(20);
+ var step=0;
+ function nextStep(){
+  if(step>0)steps[step-1].classList.add("done");
+  if(step<steps.length){
+   steps[step].classList.add("on");
+   step++;
+   setTimeout(nextStep,620);
+  }else{
+   setTimeout(function(){
+    ov.classList.remove("on");
+    vib([30,40,30]);
+    renderResult(res);
+   },420);
+  }
+ }
+ setTimeout(nextStep,250);
+}
+/* ================= 分享與列印 ================= */
+function shareText(res){
+ var t=res.t;
+ return "我的人格結果：\n\n"+res.code+"\n\n"+t.nm+"・"+SUB[res.s1].n+"・"+SUB[res.s2].n
+  +"\n\n工作人格：\n"+t.wt+"\n\n生活人格：\n"+t.pt+"\n\n"+t.quote;
+}
+function copyShare(){
+ if(!currentRes){toast("請先完成測驗");return}
+ var txt=shareText(currentRes);
+ var ok=function(){vib(10);toast("已複製分享文案 ✓")};
+ var fail=function(){
+  try{
+   var ta=document.createElement("textarea");
+   ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+   document.body.appendChild(ta);ta.focus();ta.select();
+   var r=document.execCommand("copy");
+   document.body.removeChild(ta);
+   if(r)ok();else toast("複製失敗，請手動截圖分享");
+  }catch(e){toast("複製失敗，請手動截圖分享")}
+ };
+ try{
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(txt).then(ok,fail);
+  }else fail();
+ }catch(e){fail()}
+}
+/* ================= PDF 下載 ================= */
+function pdfFileName(res){
+ var d=new Date(res.date||Date.now());
+ function z(n){return n<10?"0"+n:n}
+ return "門市人格戰情室_"+res.code+"_"+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+".pdf";
+}
+function radarToPng(svg){
+ return new Promise(function(resolve,reject){
+  try{
+   var clone=svg.cloneNode(true);
+   clone.setAttribute("xmlns","http://www.w3.org/2000/svg");
+   clone.setAttribute("width","600");clone.setAttribute("height","570");
+   clone.style.color="#1F2937";clone.style.background="#FFFFFF";
+   var texts=clone.querySelectorAll("text");
+   for(var i=0;i<texts.length;i++)texts[i].setAttribute("fill","#374151");
+   var xml=new XMLSerializer().serializeToString(clone);
+   var blob=new Blob([xml],{type:"image/svg+xml;charset=utf-8"});
+   var url=URL.createObjectURL(blob),img=new Image();
+   img.onload=function(){
+    try{
+     var canvas=document.createElement("canvas");canvas.width=600;canvas.height=570;
+     var ctx=canvas.getContext("2d");ctx.fillStyle="#FFFFFF";ctx.fillRect(0,0,600,570);ctx.drawImage(img,0,0,600,570);
+     URL.revokeObjectURL(url);resolve(canvas.toDataURL("image/png",1));
+    }catch(e){URL.revokeObjectURL(url);reject(e)}
+   };
+   img.onerror=function(e){URL.revokeObjectURL(url);reject(e)};img.src=url;
+  }catch(e){reject(e)}
+ });
+}
+function prepareRadarForPdf(root){
+ var svg=root.querySelector(".radar-wrap svg");
+ if(!svg)return Promise.resolve(null);
+ return radarToPng(svg).then(function(src){
+  var img=document.createElement("img");img.src=src;img.alt="六維能力雷達圖";img.style.cssText="display:block;width:100%;max-width:330px;height:auto;margin:0 auto";
+  svg.parentNode.replaceChild(img,svg);return {svg:svg,img:img};
+ });
+}
+function downloadPdf(){
+ if(!currentRes){toast("請先完成測驗");return}
+ var btn=$("btnPdf"),old=btn.textContent;
+ btn.disabled=true;btn.textContent="正在產生 PDF…";
+ var root=$("resultRoot"),swap=null;
+ if(window.html2pdf){
+  var opt={margin:[8,8,8,8],filename:pdfFileName(currentRes),image:{type:"jpeg",quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff",scrollY:0},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".card",".axis",".item"]}};
+  document.body.classList.add("pdf-export");
+  prepareRadarForPdf(root).then(function(x){swap=x;return new Promise(function(r){setTimeout(r,120)})}).then(function(){return html2pdf().set(opt).from(root).save()}).then(function(){toast("PDF 已下載，雷達圖已轉為高解析圖片 ✓")}).catch(function(){toast("直接下載失敗，已開啟列印備援");window.print()}).finally(function(){if(swap&&swap.img.parentNode)swap.img.parentNode.replaceChild(swap.svg,swap.img);document.body.classList.remove("pdf-export");btn.disabled=false;btn.textContent=old});
+ }else{
+  btn.disabled=false;btn.textContent=old;
+  toast("PDF 元件未載入，已開啟另存 PDF");
+  window.print();
+ }
+}
+/* ================= 歷史 ================= */
+function renderHistory(){
+ var his=J(LS.get("pwr_history"),[]);
+ var box=$("historyList");
+ if(!his.length){box.innerHTML="<div class=\"empty\">尚無測驗紀錄<br>完成第一次測驗後，紀錄會出現在這裡。</div>";return}
+ var h="";
+ for(var i=0;i<his.length;i++){
+  var it=his[i];
+  var nm=(DB[it.code?it.code.split("-")[0]:""]||{}).nm||"";
+  h+="<div class=\"h-item\"><div class=\"h-l\"><b>"+esc(it.code||"")+"</b> "+esc(nm)
+   +"<small>"+fmtDate(it.d)+"・"+(it.m==="work"?"工作版":"私下版")+"</small></div>"
+   +"<button data-i=\""+i+"\">查看</button></div>";
+ }
+ box.innerHTML=h;
+ var btns=box.querySelectorAll("button");
+ for(var b=0;b<btns.length;b++){
+  btns[b].onclick=function(){
+   var it=J(LS.get("pwr_history"),[])[+this.getAttribute("data-i")];
+   if(it&&it.pct){renderResult(buildResult(it.pct,it.m,it.d))}
+   else toast("此筆紀錄資料不完整");
+  };
+ }
+}
+/* ================= 事件綁定 ================= */
+function tryStart(mode){
+ var prog=J(LS.get("pwr_prog_"+mode),null);
+ if(prog&&prog.mode===mode&&prog.ans&&prog.ans.indexOf(-1)>-1&&prog.order&&prog.order.length===getQuestions(mode).length){
+  showModal("發現未完成的測驗","你上次的"+(mode==="work"?"工作版":"私下版")+"測驗還沒完成，要繼續嗎？","繼續作答","重新開始",
+   function(){startQuiz(mode,prog)},
+   function(){startQuiz(mode,null)});
+ }else{
+  startQuiz(mode,null);
+ }
+}
+function init(){
+ /* 主題還原 */
+ applyTheme(LS.get("pwr_theme")==="1");
+ $("themeBtn").onclick=function(){vib(8);applyTheme(!document.body.classList.contains("light"))};
+ /* 首頁 */
+ $("btnWork").onclick=function(){vib(8);tryStart("work")};
+ $("btnPriv").onclick=function(){vib(8);tryStart("priv")};
+ $("btnLast").onclick=function(){
+  var last=J(LS.get("pwr_last"),null);
+  if(last&&last.pct){renderResult(buildResult(last.pct,last.m,last.d))}
+  else toast("尚無報告，先完成一次測驗吧！");
+ };
+ $("btnHistory").onclick=function(){renderHistory();showPage("page-history")};
+ $("btnClear").onclick=function(){
+  showModal("清除所有紀錄","將刪除歷史紀錄、上次報告與未完成進度，此動作無法復原。","確定清除","取消",
+   function(){
+    LS.del("pwr_history");LS.del("pwr_last");LS.del("pwr_prog_work");LS.del("pwr_prog_priv");LS.del("pwr_prog");
+    currentRes=null;vib(15);toast("已清除所有紀錄");
+   },null);
+ };
+ /* 測驗頁 */
+ $("optA").onclick=function(){selectOpt(0)};
+ $("optB").onclick=function(){selectOpt(1)};
+ $("btnPrev").onclick=function(){vib(6);goPrev()};
+ $("btnNext").onclick=function(){vib(6);if(advTimer){clearTimeout(advTimer);advTimer=null}goNext()};
+ $("btnQuizHome").onclick=function(){
+  showModal("返回首頁","目前進度會自動保存，下次可以繼續作答。","返回首頁","繼續作答",
+   function(){showPage("page-home")},null);
+ };
+ /* 結果頁 */
+ $("btnShare").onclick=copyShare;
+ $("btnPdf").onclick=downloadPdf;
+ $("btnResultHome").onclick=function(){showPage("page-home")};
+ /* 歷史頁 */
+ $("btnHistHome").onclick=function(){showPage("page-home")};
+ /* Logo */
+ $("logoHome").onclick=function(){
+  if($("page-quiz").classList.contains("on")){
+   showModal("返回首頁","目前進度會自動保存，下次可以繼續作答。","返回首頁","繼續作答",
+    function(){showPage("page-home")},null);
+  }else showPage("page-home");
+ };
+ /* 彈窗 */
+ $("mOk").onclick=function(){hideModal();if(modalCb){var cb=modalCb;modalCb=null;modalCancelCb=null;cb()}};
+ $("mCancel").onclick=function(){hideModal();if(modalCancelCb){var cb=modalCancelCb;modalCancelCb=null;modalCb=null;cb()}};
+ $("modal").addEventListener("click",function(e){if(e.target===this)hideModal()});
+ showPage("page-home");
+}
+try{init()}catch(e){
+ try{document.body.innerHTML="<div style='padding:40px 20px;text-align:center;font-family:sans-serif;color:#F5F7FA;background:#0B1020;min-height:100vh'>系統載入時發生小狀況，請重新整理頁面。</div>"}catch(e2){}
+}
+</script>
+</body>
+</html>
